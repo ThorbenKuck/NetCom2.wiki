@@ -1,0 +1,1 @@
+How to implement (De-)Serialization into this product
