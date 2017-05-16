@@ -1,0 +1,1 @@
+How to specify communications between Server and Client
