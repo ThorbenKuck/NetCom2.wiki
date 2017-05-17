@@ -1,1 +1,21 @@
-How to specify communications between Server and Client
+This is the section about how you can realize a pull-system.
+
+The important interface to look at is: de.thorbenkuck.netcom2.network.client.Sender. This interface is instanciated within the ClientStart.
+
+This interface provides you with 3 functions.
+
+1. objectToServer(Object o)
+2. registrationToServer(Class clazz, Observer observer)
+3. unRegistrationToServer(Class clazz)
+
+The first one is straigth forward. You simply send something, that has to be specified at the Server-side.    
+Remeber, you specify a Communication with    
+<code>ServerStart.getCommunicationRegistration.register(MessageObject.class).addLast((user, o) -> {});</code>
+The Server can, in return, answer using either <code>user.send(new AnswerObject())</code> or <code>distributor.toSpecific(/* ... */)</code> whilst the user is correctly injected into each OnReceive implementation.
+
+As a Tip, if you register Communications at the ClientStart, you also get a "User" injected. This is the Client-Representation of the Server.
+
+The second and third one are a bit more tricky. What do i mean with "registration"?    
+Well, you, as a Client, can register to a specific Class. At the Server-Side you can than simply say "distributor.toAllRegistered()" and they will find there way. However, you can also use an internal Cache. This is further detailed in the next Section, Push.
+
+Now, basically you now know everything about pull. Client.send() and at the ServerSide, answer it. Now you can get into the sweet stuff, Push.
