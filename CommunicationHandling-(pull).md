@@ -16,6 +16,6 @@ The Server can, in return, answer using either <code>user.send(new AnswerObject(
 As a Tip, if you register Communications at the ClientStart, you also get a "User" injected. This is the Client-Representation of the Server.
 
 The second and third one are a bit more tricky. What do i mean with "registration"?    
-Well, you, as a Client, can register to a specific Class. At the Server-Side you can than simply say "distributor.toAllRegistered()" and they will find there way. However, you can also use an internal Cache. This is further detailed in the next Section, Push.
+Well, you, as a Client, can register to a specific Class. The Observer, you specifie at the method-call, is called, when a new Object arrives. At the Server-Side you can than simply say "distributor.toAllRegistered()" and they will find theyr way. However, you can also use an internal Cache, tho this is further detailed in the next Section, Push.
 
-Now, basically you now know everything about pull. Client.send() and at the ServerSide, answer it. Now you can get into the sweet stuff, Push.
+Now, basically you now know everything about pull. At the ClientSide send and at the ServerSide, answer it. Now you can get into the sweet stuff, Push.
