@@ -7,10 +7,12 @@
 - [Communication](https://github.com/ThorbenKuck/NetCom2/wiki/Communication)
     - [Pull - CommunicationHandling](https://github.com/ThorbenKuck/NetCom2/wiki/CommunicationHandling-(pull))
     - [Push - Cache and registration based Communication](https://github.com/ThorbenKuck/NetCom2/wiki/Cache-and-registration-based-communications-(push))
-- [UserHandling](https://github.com/ThorbenKuck/NetCom2/wiki/User-handling)
 - [Logging](https://github.com/ThorbenKuck/NetCom2/wiki/Decoubled-Logging)
 - [Encryption](https://github.com/ThorbenKuck/NetCom2/wiki/Encryption)
 - [Serialization](https://github.com/ThorbenKuck/NetCom2/wiki/Serialization)
+- [Session](https://github.com/ThorbenKuck/NetCom2/wiki/Session)
+- [ClientHandling](https://github.com/ThorbenKuck/NetCom2/wiki/User-handling)
+- [HeartBeat](https://github.com/ThorbenKuck/NetCom2/wiki/HeartBeat)
 
 ----
 
