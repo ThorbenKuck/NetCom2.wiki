@@ -19,3 +19,21 @@ The second and third one are a bit more tricky. What do i mean with "registratio
 Well, you, as a Client, can register to a specific Class. The Observer, you specifie at the method-call, is called, when a new Object arrives. At the Server-Side you can than simply say "distributor.toAllRegistered()" and they will find theyr way. However, you can also use an internal Cache, tho this is further detailed in the next Section, Push.
 
 Now, basically you now know everything about pull. At the ClientSide send and at the ServerSide, answer it. Now you can get into the sweet stuff, Push.
+
+------
+###Procedural Style
+
+If you want to Synchronize the whole Process and wait for something specific, you can just as easly do that. Imagine the following snipped:
+
+```java
+
+clientStart.send().objectToServer(new Login());
+doImportantWork();
+```
+and let's further imagine, doImportantWork is pending on the response from the Server in form of a LogedIn-Object. If you wanted to realize this procedural, here is how you code it:
+
+```java
+clientStart.send().objectToServer(new Loging).andAwaitReceivinOfClass(LogedIn.class);
+doImportantWork();
+```
+What now happens, is pretty straigth forward. It Synchronizes the whole process. doImportantWork() will only be called, if you receive any kind of LogedIn-Response from the Server
