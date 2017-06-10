@@ -21,19 +21,18 @@ Well, you, as a Client, can register to a specific Class. The Observer, you spec
 Now, basically you now know everything about pull. At the ClientSide send and at the ServerSide, answer it. Now you can get into the sweet stuff, Push.
 
 ------
-###Procedural Style
+Procedural Style
 
 If you want to Synchronize the whole Process and wait for something specific, you can just as easly do that. Imagine the following snipped:
 
 ```java
-
 clientStart.send().objectToServer(new Login());
-doImportantWork();
+doImportantWorkAfterLogin();
 ```
 and let's further imagine, doImportantWork is pending on the response from the Server in form of a LogedIn-Object. If you wanted to realize this procedural, here is how you code it:
 
 ```java
 clientStart.send().objectToServer(new Loging).andAwaitReceivinOfClass(LogedIn.class);
-doImportantWork();
+doImportantWorkAfterLogin();
 ```
-What now happens, is pretty straigth forward. It Synchronizes the whole process. doImportantWork() will only be called, if you receive any kind of LogedIn-Response from the Server
+What now happens, is pretty straigth forward. It Synchronizes the whole process. doImportantWork() will only be called, if you receive any kind of LogedIn-Response from the Server. Ofcourse, you would have to deal with the consequence of not having the option to Await a FailedLogedIn-Object.
