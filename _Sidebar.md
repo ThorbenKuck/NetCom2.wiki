@@ -13,6 +13,7 @@
 - [Session](https://github.com/ThorbenKuck/NetCom2/wiki/Session)
 - [ClientHandling](https://github.com/ThorbenKuck/NetCom2/wiki/User-handling)
 - [HeartBeat](https://github.com/ThorbenKuck/NetCom2/wiki/HeartBeat)
+- [Connections](https://github.com/ThorbenKuck/NetCom2/wiki/Connections)
 
 ----
 
