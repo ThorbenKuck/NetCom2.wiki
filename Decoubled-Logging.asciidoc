@@ -1,1 +1,13 @@
-How Logging works
+Logging is decoupled at this framework. The Interface to look at is <code>Logging</code>.
+
+Logging provides serveral methods for looging, which are used to logg anthing inside NetCom2. It is orriented at Log4J, but i did not want to force anyone to implement Log4J into theire code. You can, if you want, but you dont have to,
+
+If you dont want to see all the output from NetCom2, you can use multiple implementations of Logging, which provide different levels of Logging. Those provided are:
+- Logging.getDefault(). This call returns the SystemLogging implementation, that outputs any little thing from NetCom2.
+- Logging.debug(). Disables the trace method of the SystemLogging.
+- Logging.info(). Disables the trace and debug method of SystemLogging.
+
+Updating the Logging policy globaly requires you to state NetComLogging.setLogging(/* logging goes here */).
+If you are dealing with an object thats implememts Loggable, you can set a local Logging instance, so the global settings are not touched.
+
+If you want to use this decoupled loggign yourself, take a look at Logging.unified(). This returns a globaly unified instance of logging, which is affected by NetComLogging.setLogging()
