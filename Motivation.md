@@ -89,9 +89,14 @@ So if we wanted to, we yould write a FallBackSerializationAdapter only for our T
 
 Like the Serialization-Process, you can change nearly everry little Detail, like:
 <ul>
-<li>Logging: The output of NetCom2    `NetComLogging.setLogging(/* An implementaion of the Logging-interface */);`</li>
-<li>Encryption: The encryption of the Strings, that are send over the Network <code>client.setEncryptionAdapter(/* An implementation of the EncryptionAdapter-interface */);</code></li>
-<li>ConnectionHandling: What to do, if a Client connects<code>serverStart.addClientConnectedHandler(/* An implementaion of the ClientConnectedHandler-interface */);</code></li>
-<li>DisconnectedHandling: What to do, if a Client disconnects <code>client.setDiconnectedHandler(/* An implementation of the DisconnectionHandler */);</code></li>
-<li>[Server]SocketFactory: The Factory, that will create the underlying Socket <code>serverStart.setServerSocketFactory(/* An implementation of the Factory<Integer, ServerSocket>-interface */);
+<li>Logging: The output of NetCom2<br />
+<code>NetComLogging.setLogging(/* An implementaion of the Logging-interface */);</code></li>
+<li>Encryption: The encryption of the Strings, that are send over the Network<br />
+<code>client.setEncryptionAdapter(/* An implementation of the EncryptionAdapter-interface */);</code></li>
+<li>ConnectionHandling: What to do, if a Client connects<br />
+<code>serverStart.addClientConnectedHandler(/* An implementaion of the ClientConnectedHandler-interface */);</code></li>
+<li>DisconnectedHandling: What to do, if a Client disconnects<br />
+<code>client.setDiconnectedHandler(/* An implementation of the DisconnectionHandler */);</code></li>
+<li>[Server]SocketFactory: The Factory, that will create the underlying Socket<br />
+<code>serverStart.setServerSocketFactory(/* An implementation of the Factory<Integer, ServerSocket>-interface */);</code>
 </ul>
