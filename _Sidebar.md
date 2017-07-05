@@ -1,5 +1,5 @@
 - [Home](https://github.com/ThorbenKuck/NetCom2/wiki)
-- [Getting started](https://github.com/ThorbenKuck/NetCom2/wiki/Out-of-the-box)
+- [Getting started](https://github.com/ThorbenKuck/NetCom2/wiki/Getting-Started)
 
 ----
 
