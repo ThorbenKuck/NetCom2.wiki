@@ -1,5 +1,9 @@
+## Introduction
+
 If you are using over-network-communications in your project, you know what they look like.
 Maybe you use Netty or any other framework, that provide a basic (or advanced) Client-Server communication. Those frameworks mostly support a massiv amount of functionalitys but lack in one part: accessibility.
+
+## Basic Communication
 
 If you break it down, a Client-Server-Project realy is a Client, asking a Server for any logic-result. Like MVP, this is a decoupled process. The Client doesnt realy know, what the Server uses, or how he handles any Request, but it knows, that there is a Server that computes requests. And most of the time, a repsonse comes back. It only knows where to send the request and how to handle the response
 
@@ -51,6 +55,7 @@ public void handleDeadEvent(DeadEvent deadEven) {
     // Do something, print it or anything.
 }
 ```
+### Other Problems
 
 Both snippets are (maybe only in a sence) reactive. If an TestObject arrives, we will print it and if we receive anything, that we don't know, we will "Do something, [...]". But building a Client-Server-Communication framework comes with more problems. This is the reason, why it is highly modular. By default it uses the java serialization. But maybe, this is not for you because it is not fast enough/not suitable/simply to static. You are not bound to it. You can change it, by saying:
 
@@ -68,7 +73,7 @@ serverStart.addClientConnectedHandler(client -> {
 
 ```
 
-But what if you don't want to use the Java-Serialization for everything, but for most things, you can use the fallbackSerialzation, which are searched, if the mainSerialization fails like this:
+But what if you don't want to use the Java-Serialization for everything, but for most things. You can use the fallbackSerialzation, which are searched, if the mainSerialization fails. This would look something like this:
 
 ```java
 // Client-Side
@@ -80,4 +85,13 @@ serverStart.addClientConnectedHandle(client -> {
 });
 ```
 
-Like the Serialization-Process, you can change everry little detail from logging to encryption, to make NetCom2 suitable for your project.
+So if we wanted to, we yould write a FallBackSerializationAdapter only for our TestObject, which turns it into a string and a FallBackDeSerializationAdapter, which turns it back into an real Object.
+
+Like the Serialization-Process, you can change nearly everry little Detail, like:
+<ul>
+<li>Logging: The output of NetCom2    `NetComLogging.setLogging(/* An implementaion of the Logging-interface */);`</li>
+<li>Encryption: The encryption of the Strings, that are send over the Network <code>client.setEncryptionAdapter(/* An implementation of the EncryptionAdapter-interface */);</code></li>
+<li>ConnectionHandling: What to do, if a Client connects<code>serverStart.addClientConnectedHandler(/* An implementaion of the ClientConnectedHandler-interface */);</code></li>
+<li>DisconnectedHandling: What to do, if a Client disconnects <code>client.setDiconnectedHandler(/* An implementation of the DisconnectionHandler */);</code></li>
+<li>[Server]SocketFactory: The Factory, that will create the underlying Socket <code>serverStart.setServerSocketFactory(/* An implementation of the Factory<Integer, ServerSocket>-interface */);
+</ul>
