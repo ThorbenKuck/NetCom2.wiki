@@ -87,7 +87,7 @@ serverStart.addClientConnectedHandle(client -> {
 
 So if we wanted to, we yould write a FallBackSerializationAdapter only for our TestObject, which turns it into a string and a FallBackDeSerializationAdapter, which turns it back into an real Object.
 
-Like the Serialization-Process, you can change nearly everry little Detail, like:
+Like the Serialization-Process, you can change nearly everry little Detail, like (for example):
 <ul>
 <li>Logging: The output of NetCom2<br />
 <code>NetComLogging.setLogging(/* An implementaion of the Logging-interface */);</code></li>
@@ -100,3 +100,5 @@ Like the Serialization-Process, you can change nearly everry little Detail, like
 <li>[Server]SocketFactory: The Factory, that will create the underlying Socket<br />
 <code>serverStart.setServerSocketFactory(/* An implementation of the Factory<Integer, ServerSocket>-interface */);</code>
 </ul>
+
+All of those (except the Logging-interface) are FunctionalInterface, so that you can use Lambdas and Method-References.
