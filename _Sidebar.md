@@ -27,4 +27,10 @@
 
 ----
 
+**Further Reading**
+- [Projects, currently using NetCom2](https://github.com/ThorbenKuck/NetCom2/wiki/Projects,-currently-using-NetCom2)
+
+----
+
+**Examples**
 - [Echo-Server-Example](https://github.com/ThorbenKuck/NetCom2/wiki/Example:-Echo-Server)
