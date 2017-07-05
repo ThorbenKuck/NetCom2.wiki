@@ -1,4 +1,4 @@
-- [Home](https://github.com/ThorbenKuck/NetCom2/wiki)
+- [Home](https://github.com/ThorbenKuck/NetCom2/Motivation)
 - [Getting started](https://github.com/ThorbenKuck/NetCom2/wiki/Getting-Started)
 
 ----
