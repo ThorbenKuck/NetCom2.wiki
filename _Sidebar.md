@@ -4,6 +4,7 @@
 
 ----
 
+**Introduction**
 - [The Basics](https://github.com/ThorbenKuck/NetCom2/wiki/The-Basics)
 - [Communication](https://github.com/ThorbenKuck/NetCom2/wiki/Communication)
     - [Pipelining](https://github.com/ThorbenKuck/NetCom2/wiki/Pipelining)
@@ -11,13 +12,18 @@
     - [Push - Cache and registration based Communication](https://github.com/ThorbenKuck/NetCom2/wiki/Cache-and-registration-based-communications-(push))
 - [Logging](https://github.com/ThorbenKuck/NetCom2/wiki/Decoubled-Logging)
     - [PreInstalled Logging](https://github.com/ThorbenKuck/NetCom2/wiki/Preinstalled-Logging)
-- [Encryption](https://github.com/ThorbenKuck/NetCom2/wiki/Encryption)
-- [Serialization](https://github.com/ThorbenKuck/NetCom2/wiki/Serialization)
-- [Session](https://github.com/ThorbenKuck/NetCom2/wiki/Session)
 - [ClientHandling](https://github.com/ThorbenKuck/NetCom2/wiki/User-handling)
-- [HeartBeat](https://github.com/ThorbenKuck/NetCom2/wiki/HeartBeat)
+- [Session](https://github.com/ThorbenKuck/NetCom2/wiki/Session)
+    -[Session-Events](https://github.com/ThorbenKuck/NetCom2/wiki/Session-Events)
+
+----
+
+**Advanced**
 - [Connections](https://github.com/ThorbenKuck/NetCom2/wiki/Connections)
     - [Considerations](https://github.com/ThorbenKuck/NetCom2/wiki/Considerations)
+- [Encryption](https://github.com/ThorbenKuck/NetCom2/wiki/Encryption)
+- [Serialization](https://github.com/ThorbenKuck/NetCom2/wiki/Serialization)
+- [HeartBeat](https://github.com/ThorbenKuck/NetCom2/wiki/HeartBeat)
 
 ----
 
