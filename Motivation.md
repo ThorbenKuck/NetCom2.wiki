@@ -55,6 +55,60 @@ public void handleDeadEvent(DeadEvent deadEven) {
     // Do something, print it or anything.
 }
 ```
+#### Alternatives
+
+If you want to, you can use NetCom2 in a real EventBus-fashion. Note however, that this little detail has its side effect!
+
+You can write Objecthandler in an EventBus-Style like this:
+
+```java
+class AObject {
+    ...
+
+    @ReceiveHandler
+    public void handleTestObject(TestObject testObject) {
+        // do something with the TestObject
+    }
+}
+
+class Main {
+    
+    private AObject aObject;
+
+    ....
+
+    public void register() {
+        clientStart.getCommunicationRegistration()
+                   .register(TestObject.class)
+                   .to(aObject);
+    }
+}
+```
+
+This will, like the google.guava.EventBus detect the Method <code>AObject#handleTestObject</code> and inject its dependencies. If you need the Session, or the Connection, you can also write something like this:
+
+```java
+class AObject {
+    ...
+    public void handleTestObject(Session session, TestObject testObject) {
+        // do something with the TestObject and the Session.
+    }
+}
+```
+
+or
+
+```java
+class AObject {
+    ...
+    public void handleTestObject(Connection connection, Session session, TestObject testObject) {
+        // do something with the TestObject, the Session and the Connection.
+    }
+}
+```
+
+you can arrange this in any order you like. However, the side effects are a verry limited ReceivePipeline access, because this might seal the pipeline! Take a look at the ReceivePipelinePolicy!
+
 ### Other Problems
 
 Both snippets are (maybe only in a sence) reactive. If an TestObject arrives, we will print it and if we receive anything, that we don't know, we will "Do something, [...]". But building a Client-Server-Communication framework comes with more problems. This is the reason, why it is highly modular. By default it uses the java serialization. But maybe, this is not for you because it is not fast enough/not suitable/simply to static. You are not bound to it. You can change it, by saying:
