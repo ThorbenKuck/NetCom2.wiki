@@ -5,16 +5,70 @@ The main idea behind this 100000th iteration of the decoupled logging-mechanism 
 . rely on an framework
 . dont enforce the deveolper, to include any framework, they maybe don't want to use.
 
-Logging is decoupled at this framework. in a way
+Logging is decoupled at this framework, so that you can either use the given Instances or easyli create your own ones.
 
-Logging provides serveral methods for looging, which are used to logg anthing inside NetCom2. It is orriented at Log4J, but i did not want to force anyone to implement Log4J into theire code. You can, if you want, but you dont have to,
+Logging provides serveral methods for logging, which are used to logg anthing inside NetCom2. It is orriented at Log4J. It has the levels:
 
-If you dont want to see all the output from NetCom2, you can use multiple implementations of Logging, which provide different levels of Logging. Those provided are:
-- Logging.getDefault(). This call returns the SystemLogging implementation, that outputs any little thing from NetCom2.
-- Logging.debug(). Disables the trace method of the SystemLogging.
-- Logging.info(). Disables the trace and debug method of SystemLogging.
+* trace
+* debug
+* info
+* warn
+* error
+* fatal
 
-Updating the Logging policy globaly requires you to state NetComLogging.setLogging(/* logging goes here */).
-If you are dealing with an object thats implememts Loggable, you can set a local Logging instance, so the global settings are not touched.
+which are used as i just named them. Nearly everry little step is logged using trace, major parts with debug s.o.s.f.
 
-If you want to use this decoupled loggign yourself, take a look at Logging.unified(). This returns a globaly unified instance of logging, which is affected by NetComLogging.setLogging()
+The Logging interface is reduced to its needed methods, reducing the implementations to 9 methods to implement. Most likely, this will not be enough for your needs, therefor it is wise, to encapsulate your own logging framework into NetCom2.
+
+## Providing your own Logging
+
+Let's say, you wanted to use Log4J as the Logging-framework of you choice and also use it for NetCom2. You would write something like this:
+
+```java
+class Log4JLogging implements Logging {
+
+    private Logger logger;
+
+    public Log4JLogging(Logger logger) {
+        this.logger = logger;
+    }
+
+    @Override
+    public void trace(String s) {
+        logger.trace(s);
+    }
+
+    @Override
+    public void debug(String s) {
+        logger.debug(s);
+    }
+
+    ...
+}
+```
+
+With that little class implemented, you have to Tell NetCom2 to use it. You can either:
+
+#### Say everry class, that allows it, idividually to use you Log4JLogging class.
+
+If you are dealing with an class, that implements the Loggable interface (like the ClientStart or the ServerStart) you can tell them to use your Logging-class by stating:
+
+```java
+serverStart.setLogging(new Log4JLogging());
+```
+
+The advantage is, that you can change some critical classes to logg differently than other classes.
+
+The disadvantage is, that you most likely will only be able to state this, if a (in)significant part has been looged.
+
+#### Say the collective of NetCom2 to use a different Logging-instance.
+
+To change the behavior of all Classes inside NetCom2 (and maybe inside your code, if you use <code>Logging.unified()</code>) to use your Logging-instance by stating:
+
+```java
+NetComLogging.setLoggin(new Log4JLogging());
+```
+
+The advantage is, that you can change the Logging, before the first lines are logged.
+
+## Using prepared Logging
