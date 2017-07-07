@@ -2,8 +2,8 @@
 
 The main idea behind this 100000th iteration of the decoupled logging-mechanism is, that i did not want to:
 
-1) rely on an framework
-2) dont enforce the deveolper, to include any framework, they maybe don't want to use.
+. rely on an framework
+. dont enforce the deveolper, to include any framework, they maybe don't want to use.
 
 Logging is decoupled at this framework. in a way
 
