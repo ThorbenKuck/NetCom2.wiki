@@ -1,4 +1,11 @@
-Logging is decoupled at this framework. The Interface to look at is <code>Logging</code>.
+## The main idea
+
+The main idea behind this 100000th iteration of the decoupled logging-mechanism is, that i did not want to:
+
+1) rely on an framework
+2) dont enforce the deveolper, to include any framework, they maybe don't want to use.
+
+Logging is decoupled at this framework. in a way
 
 Logging provides serveral methods for looging, which are used to logg anthing inside NetCom2. It is orriented at Log4J, but i did not want to force anyone to implement Log4J into theire code. You can, if you want, but you dont have to,
 
