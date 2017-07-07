@@ -42,7 +42,7 @@ public class EchoClientTest {
 	}
 
 	private static void register(CommunicationRegistration communicationRegistration) {
-		communicationRegistration.register(TestObject.class).addFirst(((user, o) -> System.out.println("Server send: " + o.getHello())));
+		communicationRegistration.register(TestObject.class).addFirst(o -> System.out.println("Server send: " + o.getHello());
 	}
 
 }
@@ -52,7 +52,7 @@ public class EchoClientTest {
 import de.thorbenkuck.netcom2.exceptions.ClientConnectionFailedException;
 import de.thorbenkuck.netcom2.exceptions.StartFailedException;
 import de.thorbenkuck.netcom2.network.server.ServerStart;
-import de.thorbenkuck.netcom2.network.shared.User;
+import de.thorbenkuck.netcom2.network.shared.Session;
 import de.thorbenkuck.netcom2.network.shared.comm.CommunicationRegistration;
 
 public class EchoServerTest {
@@ -81,7 +81,7 @@ public class EchoServerTest {
 		// This will echo anything to all Clients.
 		// communicationRegistration.addDefaultCommunicationHandler(o -> serverStart.distribute().toAll(o));
 		
-		communicationRegistration.register(TestObject.class).addFirst(User::send);
+		communicationRegistration.register(TestObject.class).addFirst(Session::send);
 	}
 }
 ```
