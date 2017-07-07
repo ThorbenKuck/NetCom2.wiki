@@ -59,14 +59,14 @@ serverStart.setLogging(new Log4JLogging());
 
 The advantage is, that you can change some critical classes to logg differently than other classes.
 
-The disadvantage is, that you most likely will only be able to state this, if a (in)significant part has been looged.
+The disadvantage is, that you most likely will only be able to state this, if a (in)significant part has been logged.
 
-#### Say the collective of NetCom2 to use a different Logging-instance.
+#### Tell the collective of NetCom2 to use a different Logging-instance.
 
 To change the behavior of all Classes inside NetCom2 (and maybe inside your code, if you use <code>Logging.unified()</code>) to use your Logging-instance by stating:
 
 ```java
-NetComLogging.setLoggin(new Log4JLogging());
+NetComLogging.setLogging(new Log4JLogging());
 ```
 
 The advantage is, that you can change the Logging, before the first lines are logged.
