@@ -12,20 +12,20 @@ clientStart.send().registrationToServer(TestObject.class, new TestObserver());
 and the Test-Observer looks something like this:
 
 ```java
-class TestObserver extends AbstractCacheObserver {
+class TestObserver extends AbstractCacheObserver<TestObject> {
 	@Override
-	public void newEntry(NewEntryEvent newEntryEvent, Observable observable) {
-		System.out.println("[NEW ENTRY] Received push from Server about: " + newEntryEvent.getObject());
+	public void newEntry(TestObject testObject, Observable observable) {
+		System.out.println("[NEW ENTRY] Received push from Server about: " + testObject);
 	}
 
 	@Override
-	public void updatedEntry(UpdatedEntryEvent updatedEntryEvent, Observable observable) {
-		System.out.println("[UPDATE] Received push from Server about: " + updatedEntryEvent.getObject());
+	public void updatedEntry(TestObject testObject, Observable observable) {
+		System.out.println("[UPDATE] Received push from Server about: " + testObject);
 	}
 
 	@Override
-	public void deletedEntry(DeletedEntryEvent deletedEntryEvent, Observable observable) {
-		System.out.println("[DELETED] Received push from Server about: " + deletedEntryEvent.getCorrespondingClass());
+	public void deletedEntry(TestObject testObject, Observable observable) {
+		System.out.println("[DELETED] Received push from Server about: " + testObject);
 	}
 }
 ```
