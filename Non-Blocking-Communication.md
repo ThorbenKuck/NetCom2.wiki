@@ -41,7 +41,7 @@ TestObjectTwo
 TestObjectThree    
 TestObjectFour
 
-However, it can appear in an possible combination. This has to do with 2 factors:    
+However, it can appear in any possible combination. This has to do with 2 factors:    
 1. The CommunicationRegistration is handling everry CommunicationRegistration asynchronously
 2. The Network may delay the receiving of any of those 3 objects.
 
