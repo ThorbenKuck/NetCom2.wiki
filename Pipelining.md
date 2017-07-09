@@ -50,7 +50,7 @@ In the last snipped, we would have registered <code>onReceive</code> only once, 
 
 ### Error while registering(add*IfNotConained())
 
-If you try to register an OnReceive(Single/Triple/) using the <code>.add*IfNotContained(onReceive)</code> method and the communication already contains the onReceive instance anywhere inside the ReceivePipeline, the method <code>onAddFailed<code> will be called. This method is provided by the CanBeRegistered interface and is initialized with nothing by default. The OnReceive-interface-family implements CanBeRegistered
+If you try to register an OnReceive(Single/Triple/) using the <code>.add*IfNotContained(onReceive)</code> method and the communication already contains the onReceive instance anywhere inside the ReceivePipeline, the method <code>onAddFailed</code> will be called. This method is provided by the CanBeRegistered interface and is initialized with nothing by default. The OnReceive-interface-family implements CanBeRegistered
 
 ## Open / Close / Seal
 
