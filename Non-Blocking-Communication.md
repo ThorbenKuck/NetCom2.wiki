@@ -43,7 +43,7 @@ TestObjectFour
 
 However, it can appear in any possible combination. This has to do with 2 factors:    
 1. The CommunicationRegistration is handling everry communication asynchronously
-2. The Network may delay the receiving of any of those 3 objects.
+2. The Network may delay the receiving of any of those Objects.
 
 But even if you receive all at the same time, because they are run in sepperate Threads, you cannot ask to perform those at any specific order (except if you implement an system to handle those of course).
 
