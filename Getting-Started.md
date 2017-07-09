@@ -55,7 +55,7 @@ public class Client {
         ClientStart clientStart = ClientStart.of("localhost", 88888);
         clientStart.getCommunicationRegistration()
                 .register(TestObject.class)
-                .addLast((user, o) -> System.out.println("Received from Server: " + o.getString()));
+                .addLast((session, o) -> System.out.println("Received from Server: " + o.getString()));
         clientStart.launch();
         
         clientStart.send().objectToServer(new TestObject("Hello"));
@@ -70,9 +70,9 @@ public class Server {
 
         serverStart.getCommunicationRegistration()
                 .register(TestObject.class)
-                .addLast((user, o) ->  { 
+                .addLast((session, o) ->  { 
                     System.out.println("Received from Client: " + o.getString());
-                    user.send(new TestObject("World"));
+                    session.send(new TestObject("World"));
                 });
 
         serverStart.launch();
@@ -92,7 +92,7 @@ We now did 2 Things:
 ```java
 serverStart.getCommunicationRegistration()
                 .register(TestObject.class)
-                .addLast((user, o) ->  { 
+                .addLast((session, o) ->  { 
                     // Stuff
                 });
 ```
@@ -104,16 +104,16 @@ so we could change the Server-CommunicationSpecification for the TestObject-Comm
 ```java
 serverStart.getCommunicationRegistration()
                 .register(TestObject.class)
-                .addFirst((user, o) ->  System.out.println("Received " + o.getString() + " from Client"));
+                .addFirst((session, o) ->  System.out.println("Received " + o.getString() + " from Client"));
 
 serverStart.getCommunicationRegistration()
                 .register(TestObject.class)
-                .addLast((user, o) ->  user.send(new TestObject("World")));
+                .addLast((session, o) ->  session.send(new TestObject("World")));
 ```
 
 Of course you could add as many handlers as you like to this Pipeline.
 
-If you are wondering, the Lambda <code>(user, o) -> {}</code> is replacing an OnReceive interface.
+If you are wondering, the Lambda <code>(session, o) -> {}</code> is replacing an OnReceive interface.
 
 2. We send an TestObject from the Client to the Server.
 With the line <code>clientStart.send().objectToServer(new TestObject("Hello"));</code> we send a new instance of TestObject to the Server.
