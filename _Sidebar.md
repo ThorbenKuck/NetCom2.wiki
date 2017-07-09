@@ -8,6 +8,8 @@
 - [The Basics](https://github.com/ThorbenKuck/NetCom2/wiki/The-Basics)
 - [Communication](https://github.com/ThorbenKuck/NetCom2/wiki/Communication)
     - [Pipelining](https://github.com/ThorbenKuck/NetCom2/wiki/Pipelining)
+    - [Non Blocking](https://github.com/ThorbenKuck/NetCom2/wiki/Non-Blocking-Communication)
+    - [Blocking](https://github.com/ThorbenKuck/NetCom2/wiki/Blocking-Communication)
     - [Pull - CommunicationHandling](https://github.com/ThorbenKuck/NetCom2/wiki/CommunicationHandling-(pull))
     - [Push - Cache and registration based Communication](https://github.com/ThorbenKuck/NetCom2/wiki/Cache-and-registration-based-communications-(push))
 - [Logging](https://github.com/ThorbenKuck/NetCom2/wiki/Decoubled-Logging)
