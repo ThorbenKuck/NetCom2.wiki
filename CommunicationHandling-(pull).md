@@ -10,8 +10,9 @@ This interface provides you with 3 functions.
 
 The first one is straigth forward. You simply send something, that has to be specified at the Server-side.    
 Remeber, you specify a Communication with    
-<code>ServerStart.getCommunicationRegistration.register(MessageObject.class).addLast((user, o) -> {});</code>
-The Server can, in return, answer using either <code>user.send(new AnswerObject())</code> or <code>distributor.toSpecific(/* ... */)</code> whilst the user is correctly injected into each OnReceive implementation.
+<code>ServerStart.getCommunicationRegistration.register(MessageObject.class).addLast((user, o) -> {});</code>    
+The Server can, in return, answer using either    <code>user.send(new AnswerObject())</code>     or  
+  <code>distributor.toSpecific(/* ... */)</code>    whilst the user is correctly injected into each OnReceive implementation.
 
 As a Tip, if you register Communications at the ClientStart, you also get a "User" injected. This is the Client-Representation of the Server.
 
@@ -32,7 +33,7 @@ doImportantWorkAfterLogin();
 and let's further imagine, doImportantWork is pending on the response from the Server in form of a LogedIn-Object. If you wanted to realize this procedural, here is how you code it:
 
 ```java
-clientStart.send().objectToServer(new Loging).andAwaitReceivinOfClass(LogedIn.class);
+clientStart.send().objectToServer(new Loging).andWaitForReceiving(LogedIn.class);
 doImportantWorkAfterLogin();
 ```
 What now happens, is pretty straigth forward. It Synchronizes the whole process. doImportantWork() will only be called, if you receive any kind of LogedIn-Response from the Server. Ofcourse, you would have to deal with the consequence of not having the option to Await a FailedLogedIn-Object.
