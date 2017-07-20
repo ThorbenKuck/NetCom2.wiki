@@ -75,6 +75,8 @@ public class Example {
 }
 ```
 
+### With the internal ClientList
+
 Alternatively you could access the clients directly through the ServerStart.clientList();
 
 ```java
@@ -88,11 +90,13 @@ public class Example {
     public void register() {
         serverStart.getCommunicationRegistration()
                    .register(TestObject.class)
-                   .addFirst((session, testObject) -> {
-                       Client client = serverStart.clientList()
+                   .addFirst((session, testObject) -> serverStart.clientList()
                               .getClient(session)
-                              .ifPresent(client -> client.createNewConnection(key));
-                   });
+                              .ifPresent(client -> client.createNewConnection(key)));
     }
 }
 ```
+
+### Synchronization
+
+Just like at the ClientSide, those creations are asynchronous. The method <code>client.creatNewConnection(Class<?>);</code> will return imedatily and returns an Awaiting instance, to synchronize until the new Connection is established.
