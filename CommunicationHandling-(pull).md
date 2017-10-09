@@ -10,9 +10,18 @@ This interface provides you with 3 functions.
 
 The first one is straigth forward. You simply send something, that has to be specified at the Server-side.    
 Remeber, you specify a Communication with    
-```java ServerStart.getCommunicationRegistration.register(MessageObject.class).addLast((session, o) -> {}); ```    
-The Server can, in return, answer using either    ```java session.send(new AnswerObject()) ```     or  
-  ```java distributor.toSpecific(/* ... */) ```    whilst the user is correctly injected into each OnReceive implementation.
+```java
+ServerStart.getCommunicationRegistration.register(MessageObject.class).addLast((session, o) -> {}); 
+```    
+The Server can, in return, answer using either    
+```java 
+session.send(new AnswerObject());
+```     
+or    
+```java 
+distributor.toSpecific(/* ... */) ;
+```    
+whilst the user is correctly injected into each OnReceive implementation.
 
 As a tip, if you register Communications at the ClientStart, you can also get an "Session"-object injected. This is the Clients-Representation of the Server.
 
