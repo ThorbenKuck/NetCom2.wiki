@@ -10,11 +10,11 @@ This interface provides you with 3 functions.
 
 The first one is straigth forward. You simply send something, that has to be specified at the Server-side.    
 Remeber, you specify a Communication with    
-<code>ServerStart.getCommunicationRegistration.register(MessageObject.class).addLast((user, o) -> {});</code>    
-The Server can, in return, answer using either    <code>user.send(new AnswerObject())</code>     or  
-  <code>distributor.toSpecific(/* ... */)</code>    whilst the user is correctly injected into each OnReceive implementation.
+```java ServerStart.getCommunicationRegistration.register(MessageObject.class).addLast((session, o) -> {}); ```    
+The Server can, in return, answer using either    ```java session.send(new AnswerObject()) ```     or  
+  ```java distributor.toSpecific(/* ... */) ```    whilst the user is correctly injected into each OnReceive implementation.
 
-As a Tip, if you register Communications at the ClientStart, you also get a "User" injected. This is the Client-Representation of the Server.
+As a tip, if you register Communications at the ClientStart, you can also get an "Session"-object injected. This is the Clients-Representation of the Server.
 
 The second and third one are a bit more tricky. What do i mean with "registration"?    
 Well, you, as a Client, can register to a specific Class. The Observer, you specifie at the method-call, is called, when a new Object arrives. At the Server-Side you can than simply say "distributor.toAllRegistered()" and they will find theyr way. However, you can also use an internal Cache, tho this is further detailed in the next Section, Push.
