@@ -118,3 +118,14 @@ looks like this:
 com.github.thorbenkuck.netcom2.exceptions.StartFailedException: java.io.IOException: java.net.ConnectException: Verbindungsaufbau abgelehnt (Connection refused)
 ```
 </details>
+
+Every instance will at least log error and fatal calls. To disable those, you would have to write your own implementation.
+
+------
+
+##For your convenience
+The Logging interface also provides some other methods for some commen problems.
+
+* <code>Logging.disabled()</code> returns an instance, where every call is ignored and nothing is logged.
+* <code>Logging.getDefault()</code> returns the, for NetCom2 default logging instance, which currently is the .error().
+* <code>Logging.unified()</code> returns an globaly synchronized Logging instance. If you change the global instance by stating NetComLogging.setLogging(/*Whatever*/), this instance will also use this newly set instance.
