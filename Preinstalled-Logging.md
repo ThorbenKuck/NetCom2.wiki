@@ -123,7 +123,7 @@ Every instance will at least log error and fatal calls. To disable those, you wo
 
 ------
 
-##For your convenience
+## For your convenience
 The Logging interface also provides some other methods for some commen problems.
 
 * <code>Logging.disabled()</code> returns an instance, where every call is ignored and nothing is logged.
