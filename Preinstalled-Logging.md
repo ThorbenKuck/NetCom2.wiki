@@ -11,7 +11,7 @@ NetComLogging.setLogging(Logging.trace());
 clientStart.launch();
 ```
 
-looks like this:
+looks like this:    
 <details>
 <summary>Spoiler</summary>
 
