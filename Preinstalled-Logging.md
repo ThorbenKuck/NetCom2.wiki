@@ -38,7 +38,13 @@ ClientStart.launch();
 
 the output will look like Logging.trace() with the addition that you can see the exact Class, which called it. This looks a little something like this:
 
-<code>[2017-10-15T15:21:42.332] (Thread[main,5,main]) DEBUG :  [com.github.thorbenkuck.netcom2.network.client.ClientStartImpl]  DEBUG : Connecting to server ..</code>
+```
+[2017-10-15T16:10:48.327] (Thread[main,5,main]) [com.github.thorbenkuck.netcom2.logging.CallerTraceSystemDefaultStyleLogging] DEBUG : Connecting to server ..
+[2017-10-15T16:10:48.327] (Thread[main,5,main]) [com.github.thorbenkuck.netcom2.logging.CallerTraceSystemDefaultStyleLogging] TRACE : Trying to establish Connection ..
+[2017-10-15T16:10:48.327] (Thread[main,5,main]) [com.github.thorbenkuck.netcom2.logging.CallerTraceSystemDefaultStyleLogging] DEBUG : Trying to establish connection to :0
+[2017-10-15T16:10:48.327] (Thread[main,5,main]) [com.github.thorbenkuck.netcom2.logging.CallerTraceSystemDefaultStyleLogging] TRACE : Creating Socket by SocketFactory ..
+com.github.thorbenkuck.netcom2.exceptions.StartFailedException: java.io.IOException: java.net.ConnectException: Verbindungsaufbau abgelehnt (Connection refused)
+```
 
 <b>NOTE</b>
 
