@@ -12,13 +12,13 @@ clientStart.launch();
 ```
 
 looks like this:    
-<code>
-[2017-10-15T15:44:30.597] (Thread[main,5,main]) DEBUG : Connecting to server ..    
-[2017-10-15T15:44:30.602] (Thread[main,5,main]) TRACE : Trying to establish Connection ..    
-[2017-10-15T15:44:30.602] (Thread[main,5,main]) DEBUG : Trying to establish connection to :0    
-[2017-10-15T15:44:30.602] (Thread[main,5,main]) TRACE : Creating Socket by SocketFactory ..    
-com.github.thorbenkuck.netcom2.exceptions.StartFailedException: java.io.IOException: java.net.ConnectException: Verbindungsaufbau abgelehnt (Connection refused)    
-</code>
+
+<code>[2017-10-15T15:44:30.597] (Thread[main,5,main]) DEBUG : Connecting to server ..</code>    
+<code>[2017-10-15T15:44:30.602] (Thread[main,5,main]) TRACE : Trying to establish Connection ..</code>    
+<code>[2017-10-15T15:44:30.602] (Thread[main,5,main]) DEBUG : Trying to establish connection to :0</code>    
+<code>[2017-10-15T15:44:30.602] (Thread[main,5,main]) TRACE : Creating Socket by SocketFactory ..</code>    
+<code>com.github.thorbenkuck.netcom2.exceptions.StartFailedException: java.io.IOException:</code> java.net.ConnectException: Verbindungsaufbau abgelehnt (Connection refused)</code>    
+
 </details>
 
 <details>
