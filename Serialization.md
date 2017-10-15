@@ -38,6 +38,8 @@ It will keep asking the next Adapter until no SerializationFailedException is th
 
 ## Applications
 
+### Json
+
 By default, NetCom2 uses the java serialization, consisting of the Serializable interface. If you do not need anything special, you simply can implement Serializable at all Objects, that should be send over the Network. This is done, because i did not want to create dependencies to other frameworks. If you want, you could use (for example) Gson like this:
 
 ```java
