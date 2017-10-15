@@ -26,3 +26,17 @@ Or as a one-liner
 Session session = ...
 session.eventOf(ToHandle.class).addFirst(toHandle -> ...).withRequirement(toHandle -> ...);
 ```
+
+Since this Session, which holds the Event is the same across all communication, you can trigger the communication whenever you like it like this:
+
+```java
+Session session = ...
+ToHandle toHandle = ...
+session.triggerEvent(ToHandle.class, toHandle);
+```
+
+## Applications
+
+Some Applications of this might be:
+
+An universal Login-System, some other recurrently events or some decoupled actions, that you want to trigger and maybe modify it at runtime.
