@@ -2,7 +2,7 @@ NetCom2 Comes with several preinstalled Logging-implementations. Each of those i
 
 <details>
 <summary>Logging.trace()</summary>
-Logging.trace() willprint out every little bit of what should be logged. The Logging of an unsuccessful clientstart using this code:
+Logging.trace() will print out every little bit of what should be logged. The Logging of an unsuccessful clientstart using this code:
 
 ```java
 NetComLogging.setLogging(Logging.disabled());
@@ -20,24 +20,8 @@ looks like this:
 [2017-10-15T15:44:30.602] (Thread[main,5,main]) TRACE : Creating Socket by SocketFactory ..
 com.github.thorbenkuck.netcom2.exceptions.StartFailedException: java.io.IOException:java.net.ConnectException: Verbindungsaufbau abgelehnt (Connection refused)
 ```
-
 </details>
 
-<details>
-<summary>Logging.debug()</summary>
-</details>
-
-<details>
-<summary>Logging.info()</summary>
-</details>
-
-<details>
-<summary>Logging.warn()</summary>
-</details>
-
-<details>
-<summary>Logging.error()</summary>
-</details>
 
 <details>
 <summary>Logging.callerTrace()</summary>
@@ -59,4 +43,78 @@ the output will look like Logging.trace() with the addition that you can see the
 <b>NOTE</b>
 
 This logging uses reflections to find out, which Class is calling it, so use it with care!
+</details>
+
+<details>
+<summary>Logging.debug()</summary>
+Logging.debug() will behave as Logging.trace(), but ignoring .trace(String) calls. The Logging of an unsuccessful clientstart using this code:
+
+```java
+NetComLogging.setLogging(Logging.disabled());
+ClientStart clientStart = ClientStart.at(address, port);
+NetComLogging.setLogging(Logging.debug());
+clientStart.launch();
+```
+
+looks like this:    
+
+```
+[2017-10-15T15:44:30.610] (Thread[main,5,main]) DEBUG : Connecting to server ..
+[2017-10-15T15:44:30.610] (Thread[main,5,main]) DEBUG : Trying to establish connection to :0
+com.github.thorbenkuck.netcom2.exceptions.StartFailedException: java.io.IOException: java.net.ConnectException: Verbindungsaufbau abgelehnt (Connection refused)
+```
+</details>
+
+<details>
+<summary>Logging.info()</summary>
+Logging.info() will behave as Logging.debug(), but ignoring .debug(String) calls. The Logging of an unsuccessful clientstart using this code:
+
+```java
+NetComLogging.setLogging(Logging.disabled());
+ClientStart clientStart = ClientStart.at(address, port);
+NetComLogging.setLogging(Logging.info());
+clientStart.launch();
+```
+
+looks like this:    
+
+```
+com.github.thorbenkuck.netcom2.exceptions.StartFailedException: java.io.IOException: java.net.ConnectException: Verbindungsaufbau abgelehnt (Connection refused)
+```
+</details>
+
+<details>
+<summary>Logging.warn()</summary>
+Logging.warn() will behave as Logging.info(), but ignoring .info(String) calls. The Logging of an unsuccessful clientstart using this code:
+
+```java
+NetComLogging.setLogging(Logging.disabled());
+ClientStart clientStart = ClientStart.at(address, port);
+NetComLogging.setLogging(Logging.info());
+clientStart.launch();
+```
+
+looks like this:    
+
+```
+com.github.thorbenkuck.netcom2.exceptions.StartFailedException: java.io.IOException: java.net.ConnectException: Verbindungsaufbau abgelehnt (Connection refused)
+```
+</details>
+
+<details>
+<summary>Logging.error()</summary>
+Logging.error() will behave as Logging.warn(), but ignoring .warn(String) calls. The Logging of an unsuccessful clientstart using this code:
+
+```java
+NetComLogging.setLogging(Logging.disabled());
+ClientStart clientStart = ClientStart.at(address, port);
+NetComLogging.setLogging(Logging.info());
+clientStart.launch();
+```
+
+looks like this:    
+
+```
+com.github.thorbenkuck.netcom2.exceptions.StartFailedException: java.io.IOException: java.net.ConnectException: Verbindungsaufbau abgelehnt (Connection refused)
+```
 </details>
