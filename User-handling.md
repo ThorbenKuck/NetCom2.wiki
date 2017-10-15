@@ -1,1 +1,0 @@
-What to do with clients, that just connected and how to implement those
