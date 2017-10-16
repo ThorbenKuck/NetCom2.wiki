@@ -13,6 +13,11 @@ and the Test-Observer looks something like this:
 
 ```java
 class TestObserver extends AbstractCacheObserver<TestObject> {
+
+        public TestObserver() {
+            super(TestObject.class);
+        }
+
 	@Override
 	public void newEntry(TestObject testObject, Observable observable) {
 		System.out.println("[NEW ENTRY] Received push from Server about: " + testObject);
