@@ -5,7 +5,7 @@ You can start using this framework by simply creating 2 Classes, let's call them
 ```java
 public class Client {
     public static void main(String[] args) {
-        ClientStart clientStart = ClientStart.of("localhost", 88888);
+        ClientStart clientStart = ClientStart.at("localhost", 4444);
         clientStart.launch();
     }
 }
@@ -14,7 +14,7 @@ public class Client {
 ```java
 public class Server {
     public static void main(String[] args) {
-        ServerStart serverStart = ServerStart.of(88888);
+        ServerStart serverStart = ServerStart.at(4444);
         serverStart.launch();
         try {
 		serverStart.acceptAllNextClients();
@@ -52,7 +52,7 @@ This Class is now our Message- and Data-Object. Both, the Client and the Server 
 ```java
 public class Client {
     public static void main(String[] args) {
-        ClientStart clientStart = ClientStart.of("localhost", 88888);
+        ClientStart clientStart = ClientStart.at("localhost", 4444);
         clientStart.getCommunicationRegistration()
                 .register(TestObject.class)
                 .addLast((session, o) -> System.out.println("Received from Server: " + o.getString()));
@@ -66,7 +66,7 @@ public class Client {
 ```java
 public class Server {
     public static void main(String[] args) {
-        ServerStart serverStart = ServerStart.of(88888);
+        ServerStart serverStart = ServerStart.at(4444);
 
         serverStart.getCommunicationRegistration()
                 .register(TestObject.class)
