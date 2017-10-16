@@ -6,7 +6,12 @@ You can start using this framework by simply creating 2 Classes, let's call them
 public class Client {
     public static void main(String[] args) {
         ClientStart clientStart = ClientStart.at("localhost", 4444);
-        clientStart.launch();
+        try {
+            clientStart.launch();
+        } catch(NetComException e) {
+            e.printStackTrace();
+            System.exit(1);
+        }
     }
 }
 ```
@@ -15,11 +20,12 @@ public class Client {
 public class Server {
     public static void main(String[] args) {
         ServerStart serverStart = ServerStart.at(4444);
-        serverStart.launch();
         try {
-		serverStart.acceptAllNextClients();
-	} catch (ClientConnectionFailedException e) {
-		throw new StartFailedException(e);
+            serverStart.launch();
+	    serverStart.acceptAllNextClients();
+	} catch (NetComExcetpion e) {
+	    e.printStackTrace();
+            System.exit(1);
 	}
     }
 }
@@ -56,7 +62,13 @@ public class Client {
         clientStart.getCommunicationRegistration()
                 .register(TestObject.class)
                 .addLast((session, o) -> System.out.println("Received from Server: " + o.getString()));
-        clientStart.launch();
+
+        try {
+            clientStart.launch();
+        } catch(NetComException e) {
+            e.printStackTrace();
+            System.exit(1);
+        }
         
         clientStart.send().objectToServer(new TestObject("Hello"));
     }
@@ -75,12 +87,12 @@ public class Server {
                     session.send(new TestObject("World"));
                 });
 
-        serverStart.launch();
         try {
-		serverStart.acceptAllNextClients();
-	} catch (ClientConnectionFailedException e) {
-		e.printStackTrace();
-                System.exit(1);
+            serverStart.launch();
+	    serverStart.acceptAllNextClients();
+	} catch (NetComExcetpion e) {
+	    e.printStackTrace();
+            System.exit(1);
 	}
     }
 }
