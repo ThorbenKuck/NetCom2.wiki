@@ -14,7 +14,7 @@ Those 2 factors (creating a socket and creating multiple Threads) are the main r
 
 ### Multiple Connections do not reduce the overall load!
 
-Whilst it might sound like a reduce in load, if you extract your Chat and In-Game-Commands into 2 seperate Threads, you might be interrested to know, that it does only reduce the Network-Load a little in a treadof for more running Threads.
+Whilst it might sound like a reduce in load, if you extract your Chat and In-Game-Commands into 2 seperate Connections, you might be interrested to know, that it does only reduce the Network-Load a little in a treadof for more running Threads.
 
 Those Threads need to exists to make an Connection (which is asynchronous) even possible! So you shift the load from the Network to the CPU, which might be a bad Idea!
 
