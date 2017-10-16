@@ -40,9 +40,11 @@ serverStart.addClientConnectedHandler(client -> logging.debug(client));
 ```
 Which, in this example, will log the complete Client.
 
+You can not do the same at the client-side. If you successfully pass the .launch method, you are connected.
+
 ------
 
-# Note
+## Note
 
 With this interlocking mechanism, you have the power to do something to every client that connects. Not however, that not every client will stay. This results in some complicated problems, when working with multiple Connections. And please, do not create a new Connection inside of an ClientConnectedHandler. If you state
 
@@ -56,4 +58,29 @@ You will inforce an infinite recursion. Because before the .synchronize is finis
 
 ### Onwards
 
-In the near futur, this mechanism will change to another mechanism, which waits for the Client to tell the Server, which connection it wants to establish, so that you do not have to deal with the current problem. It is not clear at this point and time, how this will look, so use this mechanism on your own risk!
+In the near futur, this mechanism might change to another mechanism, which waits for the Client to tell the Server, which connection it wants to establish, so that you do not have to deal with the current problem. It is not clear at this point and time, how this will look, so use this mechanism on your own risk!
+
+# Clients, that Disconnect
+
+You might be interrested in detecting the disconnection of an Client at the Server-side or of the Server at the Client-side. Maybe you want to delete an custom User-Object, corresponding to an Client once it connects. For this problem, the <code>DisconnectedHandler</code> exists. This class is a callback object, which is triggered if the ClientStart is shutdown, the ServerStart is shutdown or the Connection between the Server and the Client break. At the Server-Side you would implement it, using a ClientConnectedHandler:
+
+```java
+ServerStart serverStart = ...
+serverStart.addClientConnectedHandler(client -> {
+    // do something with the Client once it connects.
+    client.addDisconnectedHandler(client -> {
+        // do something with the Client, once it disconnects.
+    });
+});
+```
+
+Whilst at the client-side, you would simply state:
+
+```java
+ClientStart clientStart = ...
+clientStart.addDisconnectedHandler(client -> {
+    // do something with the Client, once it disconnects.
+});
+```
+
+You could also use the ClientList at the ServerSide, but using the ClientConnectedHandler is the cleanest way of ensuring, that every client is handled exactly as you want it to, once it disconnects.
