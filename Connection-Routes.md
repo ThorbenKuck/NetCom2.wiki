@@ -41,8 +41,11 @@ Class key = ...
 client.setConnection(connection, key);
 ```
 
-
 By using this method, you can neither provide null as an Connection or as the key. If you do, you will receive an <code>IllegalArgumentException</code>.
+
+If you want to route a Connection already set inside of this Client, you might as well use the: `Client#setConnection(Class, Class);` method. This will retrieve the Connection, identified by the first class and route it to the second Class.
+
+By using this method, you can not provide either Class as null. If you do, you will receive an <code>IllegalArgumentException</code>.
 
 ## Type 2: `Client#routeConnection(Connection, Class);`
 
