@@ -72,6 +72,23 @@ client.routeConnection(connection, key);
 client.routeConnection(connection, null);
 ```
 
+If you want, you can route any existing Connection, by stating the following: 
+
+```java
+
+// The client, that this connection-route should be inserted into
+Client client = ...
+// The key, under which the Connection should be accessible
+Class key = ...
+
+client.routeConnection(AlreadyEstablihsedConnection.class, key);
+client.routeConnection(AlreadyEstablihsedConnection.class, null);
+```
+
+This will retrieve the Connection, routed to AlreadyEstablihsedConnection.class and route it to the provided new key.
+
+Both method request, that the first argument is not null. If you provide the Connection of the identifier of the already established Connection as null, you will receive an <code>IllegalArgumentException</code>
+
 ## Considerations:
 
 A route is most likely used as an placeholder. Consider designing your code around that. Creating an large amount of Connection-routes without ever instantiating an Connection is certainly not needed. You might as well ignore Connections all together and just call: `Client#send(Object);`
