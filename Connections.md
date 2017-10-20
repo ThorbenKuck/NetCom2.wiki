@@ -1,5 +1,7 @@
 If you want, you can create multiple <b>connections</b> per Client. A Connection is a communication-chanel.
 
+Any Connection has to be established <strong>AFTER</strong> the ClientStart/ServerStart is launched! This is important, because the DefaultConnection should exist at the Point where you want to create the new Connection.
+
 ## Default
 
 By default, NetCom2 uses the DefaultConnection. The DefaultConnection uses Sockets, to create a Communication between ClientStart and ServerStart. Please note, that using multiple Sockets per client is expensive.
@@ -48,6 +50,8 @@ ClientStart.send().objectToServer(new TestObject(), TestObject.class);
 This is a bit more tricky, than you might think! A new Connection has to be initialized using the Client-interface like this:
 
 ```java
+// This snipped is related to the ServerStart!
+// It is inside of an Communication or whatever
 Client client = ...
 Class<?> key = ...
 
