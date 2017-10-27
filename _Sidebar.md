@@ -10,6 +10,7 @@
     - [Pipelining](https://github.com/ThorbenKuck/NetCom2/wiki/Pipelining)
     - [Pull - CommunicationHandling](https://github.com/ThorbenKuck/NetCom2/wiki/CommunicationHandling-(pull))
     - [Push - Cache and registration based Communication](https://github.com/ThorbenKuck/NetCom2/wiki/Cache-and-registration-based-communications-(push))
+    - [Registration requirements](https://github.com/ThorbenKuck/NetCom2/wiki/Registartion-requirements)
     - [Non Blocking](https://github.com/ThorbenKuck/NetCom2/wiki/Non-Blocking-Communication)
     - [Blocking](https://github.com/ThorbenKuck/NetCom2/wiki/Blocking-Communication)
 - [Logging](https://github.com/ThorbenKuck/NetCom2/wiki/Decoubled-Logging)
