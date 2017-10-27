@@ -35,6 +35,8 @@ What happened here?
 With the first line, we create the container ServerStart and ClientStart.
 With <code>.launch();</code> we create the Sockets internaly. This means, at this point they try to connect. The ServerStart tries to reserve the port and the ClientStart tries to connect to the Server. The extra line <code>serverStart.acceptAllNextClients();</code> at the Server now accepts the next Clients, that trie to connect to the Server.
 
+Now, first run the Sever class and then the Client class.
+
 Done. You have just connected.
 
 However, those classes do not communicate. To accomplish that, we have to alter both existing, and add another class. Let's call the Class "TestObject".
