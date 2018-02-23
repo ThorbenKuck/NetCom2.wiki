@@ -104,4 +104,6 @@ clientStart.remoteObjectFactory().addFallback(Foo.class, () -> someOtherMethod()
 clientStart.remoteObjectFactory().create(Foo.class);
 ```
 
-This is up to discuss. Feel free to leave you suggestion what is best in the Comments.
+This is up to discuss. Feel free to submit us your suggestion, what is better and why.
+
+Also, if you have a completely new Idea, feel free to suggest it. Make sure, that you provide an code-example how it should look, explain what it does and say, why it is better the way you imagine it.
