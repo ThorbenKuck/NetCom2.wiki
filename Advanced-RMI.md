@@ -30,7 +30,7 @@ This would allow you, to now execute any method that the Interface `TestInterfac
 ```java
 class ExampleServer {
 
-    private static TestInterface testObject = new TestObject();
+    private static TestInterface testObject = new TestImpl();
 
     public static void main(String[] args) throws Exception {
         ServerStart serverStart = ServerStart.at("localhost", 4444);
