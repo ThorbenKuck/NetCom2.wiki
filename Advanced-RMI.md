@@ -74,6 +74,29 @@ By Default, any thrown Exception is passed to the Client. This means, the Stackt
 
 ------
 
+## Registering
+
+For registering Objects at the Server-Side, there are multiple possibilities. Following is an example, utilizing all of those possibilities and an explanation afterwards.
+
+```java
+ServerStart serverStart = ...
+RemoteObjectRegistration registration = serverStart.remoteObjects();
+
+ServerFooImpl impl = new ServerFooImpl();
+
+registration.register(impl); // 1
+registration.register(impl, Foo.class); // 2
+registration.hook(impl); // 3
+```
+
+1: registers an Object by simply stating <code>register(impl)</code>. The result is, that the ServerFooImpl is registered as the ServerFooImpl and only reachable if the Client requests the ServerFooImpl. In most cases, this is not what you want.
+
+2: registers an Object by stating <code>register(Object, Class...)</code>. This will result in the Object beeing registered as all of the Classes provided and it will be executed, if any of those classes are requested by the Client.
+
+3: registers an Object by stating <code>hook(Object)</code>. This means, the provided Object will be registered by its class, its super class and all of its implementing Interfaces.
+
+------
+
 ## Fallbacks
 
 The basic idea of an RMI is, that whatever is using ths RemoteObject does not know about the Network and just wants to do some work. If you use the Java-RMI, an Exception is thrown, if the RemoteObject is not registered. NetCom2 does not. NetCom2 allows you to define, what a RemotObject should do, if the Remote-Implementation of that Object is not reachable for any reason.
@@ -227,27 +250,27 @@ Example follows in the far future. I have to study in the mean time, sorry.
 
 <del>Planned is also, that those Proxies may be created with a Fallback. Like "If the Client has no registration for that Object, do this". This might look like the following:</del>
 
-<del>```java
+```java
 ClientStart clientStart = ...
 // Same behaviour as today
 clientStart.getRemoteObject(Foo.class).now();
 // Define what to do, if the Server does not have the Object
 clientStart.getRemoteObject(Foo.class).withFallback(() -> someOtherMethod());
-```</del>
+```
 
 <del>or it might change to a factory like behaviour:</del>
 
-<del>```java
+```java
 ClientStart clientStart = ...
 // Define what to do, if the Server does not have the Object
 clientStart.remoteObjectFactory().addFallback(Foo.class, () -> someOtherMethod());
 // Same behaviour as today
 clientStart.remoteObjectFactory().create(Foo.class);
-```</del>
+```
 
 <del>This is up to discuss. Feel free to submit us your suggestion, what is better and why.</del>
 
 <del>Also, if you have a completely new Idea, feel free to suggest it. Make sure, that you provide an code-example how it should look, explain what it does and say, why it is better the way you imagine it.
 </del>
 
-A mix between the two has been implemented with v.0.4.1. Hence the RemoteObjectFactory allows for multiple fallback types.
+<ins>A mix between the two has been implemented with v.0.4.1. Hence the RemoteObjectFactory allows for multiple fallback types. The reason is, that those remote-objects should work even if the RemoteInstance is not reachable. If the connection to the Server is lost for example, you may use a fallback instance, until the connection is re established.</ins>
