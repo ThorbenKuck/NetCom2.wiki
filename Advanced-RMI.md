@@ -221,33 +221,33 @@ Example follows in the far future. I have to study in the mean time, sorry.
 
 ## Current State and possible changes
 
-<del>At the current point in time, `ClientStart#getRemoteObject` will always create this proxy, whether or not the implementation is registered at the Server-side or not. An RemoteException will be thrown, if any method of the Proxy is called and the real Object is not registered at the ServerSide. 
+<del>At the current point in time, `ClientStart#getRemoteObject` will always create this proxy, whether or not the implementation is registered at the Server-side or not. An RemoteException will be thrown, if any method of the Proxy is called and the real Object is not registered at the ServerSide.</del>
 
-This behaviour is implemented, so that in the future, an error-handling my be implemented and the real instances at the Server-side may be interchanged or completly removed at runtime, without fiddling with the ClientStart. 
+<del>This behaviour is implemented, so that in the future, an error-handling my be implemented and the real instances at the Server-side may be interchanged or completly removed at runtime, without fiddling with the ClientStart. </del>
 
-Planned is also, that those Proxies may be created with a Fallback. Like "If the Client has no registration for that Object, do this". This might look like the following:
+<del>Planned is also, that those Proxies may be created with a Fallback. Like "If the Client has no registration for that Object, do this". This might look like the following:</del>
 
-```java
+<del>```java
 ClientStart clientStart = ...
 // Same behaviour as today
 clientStart.getRemoteObject(Foo.class).now();
 // Define what to do, if the Server does not have the Object
 clientStart.getRemoteObject(Foo.class).withFallback(() -> someOtherMethod());
-```
+```</del>
 
-or it might change to a factory like behaviour:
+<del>or it might change to a factory like behaviour:</del>
 
-```java
+<del>```java
 ClientStart clientStart = ...
 // Define what to do, if the Server does not have the Object
 clientStart.remoteObjectFactory().addFallback(Foo.class, () -> someOtherMethod());
 // Same behaviour as today
 clientStart.remoteObjectFactory().create(Foo.class);
-```
+```</del>
 
-This is up to discuss. Feel free to submit us your suggestion, what is better and why.
+<del>This is up to discuss. Feel free to submit us your suggestion, what is better and why.</del>
 
-Also, if you have a completely new Idea, feel free to suggest it. Make sure, that you provide an code-example how it should look, explain what it does and say, why it is better the way you imagine it.
+<del>Also, if you have a completely new Idea, feel free to suggest it. Make sure, that you provide an code-example how it should look, explain what it does and say, why it is better the way you imagine it.
 </del>
 
-A mix between the two has been implemented. Hence the RemoteObjectFactory allows for multiple fallback types.
+A mix between the two has been implemented with v.0.4.1. Hence the RemoteObjectFactory allows for multiple fallback types.
