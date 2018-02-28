@@ -93,6 +93,8 @@ registration.hook(impl); // 3
 
 2: registers an Object by stating <code>register(Object, Class...)</code>. This will result in the Object beeing registered as all of the Classes provided and it will be executed, if any of those classes are requested by the Client.
 
+Note: This allows you to state any Object followed by any class. This is done, because of possible heap polution problems with generic types. The procedure does a assignable check at runtime, so do not state just any class as the registered type. 
+
 3: registers an Object by stating <code>hook(Object)</code>. This means, the provided Object will be registered by its class, its super class and all of its implementing Interfaces.
 
 ------
