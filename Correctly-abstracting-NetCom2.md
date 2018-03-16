@@ -1,3 +1,11 @@
+### Why should we abstract NetCom2
+
+Imagine you create a big application, maybe with multiple people and coountless lines of code. After a while, your group decides to switch out NetCom2, because you want to change your application to a Client-Only application, or maybe because the group wants to use another Framework. If you did not abstract the Framework, maybe even use the Session in your bussines-logic or maintain NetCom2 within other modules, switching this framework out for another is a real pain in the ***.
+
+The Example code i am providing is only that, an example. You can abstract the Framework in countless ways.
+
+---
+
 Before we start to abstract NetCom2, lets define some Objects that we will need.
 
 First of, we create an interface, called User, which will be used, to abstract the Clients.
