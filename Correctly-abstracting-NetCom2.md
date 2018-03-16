@@ -1,0 +1,159 @@
+Before we start to abstract NetCom2, lets define some Objects that we will need.
+
+First of, we create an interface, called User, which will be used, to abstract the Clients.
+
+```java
+public interface User {
+
+    void notify(Object o);
+
+    boolean isLoggedIn();
+
+    void logIn();
+
+    void logOut();
+
+    String getNickName();
+
+    void setNickName(String name);
+
+}
+
+```
+
+For encapsulating NetCom2, we create the following Class, which basically encapsulates the Session from the connected client.
+
+```java
+import com.github.thorbenkuck.netcom2.network.shared.Session;
+
+class NetCom2User implements User {
+
+    private final Session session;
+
+    NetCom2User(final Session session) {
+        this.session = session;
+    }
+
+    @Override
+    public void notify(final Object o) {
+        session.send(o);
+    }
+
+    @Override
+    public boolean isLoggedIn() {
+        return session.isIdentified();
+    }
+
+    @Override
+    public void logIn() {
+        session.setIdentified(true);
+    }
+
+    @Override
+    public void logOut() {
+        session.setIdentified(false);
+    }
+
+    @Override
+    public String getNickName() {
+        return session.getProperties().getProperty("nickname", "NO_NICKNAME");
+    }
+
+    @Override
+    public void setNickName(final String name) {
+        session.getProperties().setProperty("nickname", name);
+    }
+}
+```
+
+Now, we can create a Client and a Server to use inside of our Code
+
+```java
+import com.github.thorbenkuck.netcom2.exceptions.ClientConnectionFailedException;
+import com.github.thorbenkuck.netcom2.exceptions.StartFailedException;
+import com.github.thorbenkuck.netcom2.network.server.ServerStart;
+import com.github.thorbenkuck.netcom2.network.shared.Session;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.function.BiConsumer;
+
+public class Server {
+
+    private final ServerStart serverStart;
+    private final ExecutorService threadPool = Executors.newSingleThreadScheduledExecutor();
+    private final Map<Session, User> mapping = new HashMap<>();
+
+    public Server(int port) {
+        serverStart = ServerStart.at(port);
+    }
+
+    public void launch() {
+        try {
+            serverStart.launch();
+        } catch (StartFailedException e) {
+            throw new IllegalStateException(e);
+        }
+
+        threadPool.execute(this::acceptClients);
+    }
+
+    private void acceptClients() {
+        try {
+            serverStart.acceptAllNextClients();
+        } catch (ClientConnectionFailedException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void ifObjectArrieves(BiConsumer<User, Object> consumer) {
+        serverStart.getCommunicationRegistration().addDefaultCommunicationHandler((session, o) -> {
+                mapping.computeIfAbsent(session, NetCom2User::new);
+                User user = mapping.get(session);
+                consumer.accept(user, o);
+            });
+    }
+
+    public <T> void exposeToClient(T o, Class<T> identifier) {
+        serverStart.remoteObjects().register(o, identifier);
+    }
+}
+```
+
+```java
+import com.github.thorbenkuck.netcom2.exceptions.StartFailedException;
+import com.github.thorbenkuck.netcom2.network.client.ClientStart;
+
+import java.util.function.BiConsumer;
+
+public class Client {
+
+    private final ClientStart clientStart;
+
+    public Client(final String s, int port) {
+        this.clientStart = ClientStart.at(s, port);
+    }
+
+    public void connect() {
+        try {
+            clientStart.launch();
+        } catch (StartFailedException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    public void send(Object o) {
+        clientStart.send().objectToServer(o);
+    }
+
+    public void ifObjectArrives(BiConsumer<Client, Object> objectConsumer) {
+        clientStart.getCommunicationRegistration().addDefaultCommunicationHandler(o -> objectConsumer.accept(this, o));
+    }
+
+    public <T> T askFromServer(Class<T> clazz) {
+        return clientStart.getRemoteObject(clazz);
+    }
+}
+```
