@@ -40,3 +40,4 @@
 **Examples**
 - [Echo-Server-Example](https://github.com/ThorbenKuck/NetCom2/wiki/Example:-Echo-Server)    
 - [Abstraction of NetCom2](https://github.com/ThorbenKuck/NetCom2/wiki/Correctly-abstracting-NetCom2)
+- [Custom Encryption](https://github.com/ThorbenKuck/NetCom2/wiki/Custom-Encryption)
