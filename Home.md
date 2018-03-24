@@ -2,7 +2,9 @@ Welcome to the NetCom2 wiki!
 
 In this wiki, the core-parts of NetCom2 are explained.
 
-If you are new here, take a look at the "Getting started" sesction.
+If you are new here, take a look at the "Getting started" section.  
+If you want to see some examples, look at the "Examples" section.  
+For more insight into the core-components, take a look at the "Introduction" or the "Advanced" section.
 
 - [Home](https://github.com/ThorbenKuck/NetCom2/wiki)
 - [Motivation](https://github.com/ThorbenKuck/NetCom2/wiki/Motivation)
@@ -16,6 +18,7 @@ If you are new here, take a look at the "Getting started" sesction.
     - [Pipelining](https://github.com/ThorbenKuck/NetCom2/wiki/Pipelining)
     - [Pull - CommunicationHandling](https://github.com/ThorbenKuck/NetCom2/wiki/CommunicationHandling-(pull))
     - [Push - Cache and registration based Communication](https://github.com/ThorbenKuck/NetCom2/wiki/Cache-and-registration-based-communications-(push))
+    - [Registration requirements](https://github.com/ThorbenKuck/NetCom2/wiki/Registartion-requirements)
     - [Non Blocking](https://github.com/ThorbenKuck/NetCom2/wiki/Non-Blocking-Communication)
     - [Blocking](https://github.com/ThorbenKuck/NetCom2/wiki/Blocking-Communication)
 - [Logging](https://github.com/ThorbenKuck/NetCom2/wiki/Decoubled-Logging)
@@ -29,9 +32,11 @@ If you are new here, take a look at the "Getting started" sesction.
 **Advanced**
 - [Connections](https://github.com/ThorbenKuck/NetCom2/wiki/Connections)
     - [Considerations](https://github.com/ThorbenKuck/NetCom2/wiki/Considerations)
+- [Socket manipulation](https://github.com/ThorbenKuck/NetCom2/wiki/Socket-creation)
 - [Encryption](https://github.com/ThorbenKuck/NetCom2/wiki/Encryption)
 - [Serialization](https://github.com/ThorbenKuck/NetCom2/wiki/Serialization)
 - [HeartBeat](https://github.com/ThorbenKuck/NetCom2/wiki/HeartBeat)
+- [Advanced-RMI](https://github.com/ThorbenKuck/NetCom2/wiki/Advanced-RMI)
 
 ----
 
@@ -41,4 +46,6 @@ If you are new here, take a look at the "Getting started" sesction.
 ----
 
 **Examples**
-- [Echo-Server-Example](https://github.com/ThorbenKuck/NetCom2/wiki/Example:-Echo-Server)
+- [Echo-Server-Example](https://github.com/ThorbenKuck/NetCom2/wiki/Example:-Echo-Server)    
+- [Abstraction of NetCom2](https://github.com/ThorbenKuck/NetCom2/wiki/Correctly-abstracting-NetCom2)
+- [Custom Encryption](https://github.com/ThorbenKuck/NetCom2/wiki/Custom-Encryption)
