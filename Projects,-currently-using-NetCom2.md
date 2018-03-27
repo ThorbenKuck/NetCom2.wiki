@@ -1,1 +1,1 @@
-* https://github.com/ThorbenKuck/DocCom An Event-Based Docker-Swarm
+You want to be named here? Just simply provide a link to your application within an Email to any _direct Contributor_
