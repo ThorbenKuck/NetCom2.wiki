@@ -96,10 +96,12 @@ public class Server {
 
     public Server(int port) {
         serverStart = ServerStart.at(port);
+        serverStart.addClientConnectedHandler(this::connected);
     }
 
     private void connected(Client client) {
         mapping.put(client.getSession(), new NetCom2User(client.getSession()));
+        client.addDisconnectedHandler(mapping.remove(client.getSession()));
     }
 
     public void launch() {
@@ -168,3 +170,19 @@ public class Client {
     }
 }
 ```
+
+So, what we did here is, that we abstracted the whole framework and limited the access to it. 
+
+At the Client class, we introduced a Consumer, that points to the received Object and the Client-class itself.
+
+At the Server class, we introduced the User interface, which will be injected, whenever a Client connects, but removes the User-instance once it disconnects. This is injected, whenever we receive an Object. So, we basically can expand on this further:
+
+---
+
+## Considerations
+
+This abstraction of NetCom2 greatly reduces the access to certain APIs. You basicall only have an over-network EventBus. This might be a good thing (and exactly what you want), but other things are harder to abstract.
+
+For example, it is harder to come up with a way of abstracting the advanced RMI API.
+
+Creating a custom Connection mechanism (abstracted, i might add) is more difficult. This is one more reason, for limiting yourself greatly, when using Connections. You could of course work with custom Connection routs or something.
