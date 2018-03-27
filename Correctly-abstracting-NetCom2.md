@@ -98,6 +98,10 @@ public class Server {
         serverStart = ServerStart.at(port);
     }
 
+    private void connected(Client client) {
+        mapping.put(client.getSession(), new NetCom2User(client.getSession()));
+    }
+
     public void launch() {
         try {
             serverStart.launch();
@@ -118,7 +122,6 @@ public class Server {
 
     public void ifObjectArrieves(BiConsumer<User, Object> consumer) {
         serverStart.getCommunicationRegistration().addDefaultCommunicationHandler((session, o) -> {
-                mapping.computeIfAbsent(session, NetCom2User::new);
                 User user = mapping.get(session);
                 consumer.accept(user, o);
             });
