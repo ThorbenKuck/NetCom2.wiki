@@ -24,6 +24,7 @@
 **Advanced**
 - [Connections](https://github.com/ThorbenKuck/NetCom2/wiki/Connections)
     - [Considerations](https://github.com/ThorbenKuck/NetCom2/wiki/Considerations)
+    - [Routes](https://github.com/ThorbenKuck/NetCom2/wiki/Connection-Routes)
 - [Socket manipulation](https://github.com/ThorbenKuck/NetCom2/wiki/Socket-creation)
 - [Encryption](https://github.com/ThorbenKuck/NetCom2/wiki/Encryption)
 - [Serialization](https://github.com/ThorbenKuck/NetCom2/wiki/Serialization)
