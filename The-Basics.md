@@ -17,6 +17,32 @@ while(someCondition) {
 }
 ```
 
+## ClientStart specifications
+
+While using NetCom2, you may experience some dificulties getting the Client to do what you want. Take the following example:
+
+```java
+class Test {
+    public static void main(String[] args) throws Exception {
+        ClientStart clientStart = ClientStart.at(address, port);
+        clientStart.getCommunicationRegistration()
+                       .register(TestObject.class)
+                       .addFirst(System.out::println);
+        clientStart.launch();
+        clientStart.send()
+                       .objectToServer(new TestObject("hi!));
+    }
+}
+```
+
+Imagine the Server to be a simple echo Server. What would you expect to happen?
+
+I believe, you would imagine the programm to print "hi!". But acutally, in nearly all cases, the programm exists with error code 0. Why is that?
+
+The ClientStart and all required Threads for it to funtion are [daemon threads](https://stackoverflow.com/questions/2213340/what-is-a-daemon-thread-in-java). This means, that is you have no none-daemon threads running, the programm will just finish. This means, that you do not need to worry about "shutting down the ClientStart", but you do have to worry about keeping it allive.
+
+The same does not apply to the ServerStart. Upon calling `ServerStart#acceptAllNextClients`, the ServerStart creates and maintains a ThreadPool, that is non-daemon. This is done in line with the design-principle of NetCom2. First you define communication protocolls and afterwards you "forget" about those and just let your application run itself. So `ServerStart#acceptAllNextClients` will be the last statement in you code, only followed by something like cleanup or an information about the Server beeing shut down.
+
 ## Default CommunicationRegistration
 
 The CommunicationRegistration-interface provides functions to specify Communication-Aspects based on Message-Objects. It uses the Pipeline pattern to let you create as many handlers for a communication as you like.
