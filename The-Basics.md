@@ -51,8 +51,11 @@ However, let's imagine, you did not specify the communication for a new class, l
 At a clean and basic implementation, the <code>DefaultCommunicationRegistration</code> (implementation of CommunicationRegistration) will throw a <code>CommunicationNotSpecifiedException</code>, so it basically tells you: "You forget to tell me what to do!"
 
 But imagine that you wanted to decouple your code from these handlers and you desperately wanted to use the google-guave EventBus. You do not have to specify every single Message-Object, you can tell the CommunicationRegistration to send it to the EventBus if nothing is registered for it. You do that by telling it:
-<code>getCommunicationRegistration().addDefaultCommunicationHandler(o -> eventBus.post(o));</code>
-Now, every time, you do receive a message-object of an unspecified Communication, the CommunicationRegistration will than post that received Object onto the eventBus. Of course you can also write this with a MethodReffernce. 
+<code>getCommunicationRegistration().addDefaultCommunicationHandler(eventBus::post);</code>
+Now, every time, you do receive a message-object of an unspecified Communication, the CommunicationRegistration will than post that received Object onto the eventBus. Note however, that you would have no refference to the Session in this way! You would have to specify a certain wrapper class.
+
+Note: It is not a good idea to send the Session over the Network (i.e. encapsulate it **before** sending)! Even tho the Session may be updated and send from Client to Server, this is in most cases a very bad idea. The Session is maintained according to its instance, not to equals. You will never get a malicious Session injected while using the provided Session from the CommunicationRegistration. If you accept Sessions that are beeing send over the Network and accept those, you may open yourself for potential inpersonation attacks or other problems (it depends how you handle Sessions in your code).     
+Absolutely do use the Session that is injected upon receiving an object. It will be the same for the same client, even over multiple Connections.
 
 ## Send Message-Object from the Server to a/all/some Client(s)
 
