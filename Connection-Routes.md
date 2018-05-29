@@ -1,5 +1,3 @@
-## THIS FEATURE IS STILL IN DEVELOPMENT!
-
 # Connection Routes
 
 A Connection Route is referring to an call of an Connection, which is not established, but "bound" to an certain identifier. You may Bound any Connection (which has to be instantiated) to any identifier you like. It still has to be a Class.
