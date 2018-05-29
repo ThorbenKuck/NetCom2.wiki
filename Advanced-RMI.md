@@ -1,6 +1,6 @@
-This Framework enables you to use a generic Remote Method Invocation (RMI). 
+This Framework enables you to use a generic [Remote Method Invocation (RMI)](https://en.wikipedia.org/wiki/Java_remote_method_invocation). 
 
-The advantage over the Java RMI is, that NetCom2 utilizes Proxys (therefor is generic) and its own communication mechanism (therefor is easyli changable back to a reactive style). Changing the serialization, changing from RMI to reactive style and even cutting the RMI out completely is way more easy than if you where using the Java RMI. Even the Encryption is applied to the NetCom2-RMI. Even further, those RemoteObjects do allow you, to define fallbacks, if the Object is not registered at the Server or if the Connection is terminated.
+The advantages over the [Java RMI](https://docs.oracle.com/javase/7/docs/technotes/guides/rmi/hello/hello-world.html) is, that NetCom2 utilizes Proxys (therefor is generic) and its own communication mechanism (therefor is easyli changable back to a reactive style). Changing the serialization, changing from RMI to reactive style and even cutting the RMI out completely is way more easy than if you where using the Java RMI. Even the Encryption is applied to the NetCom2-RMI. Even further, those RemoteObjects do allow you, to define fallbacks, if the Object is not registered at the Server or if the Connection is terminated.
 
 Most _important_ however is, that the design of this RMI allows for other languages to hook up to this RMI. An Example with PHP and Javascript had been done, but quick and dirty. In the (hopefully near) future, i will add examples for that and eventually create NetCom2 for other languages.
 
