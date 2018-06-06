@@ -1,4 +1,4 @@
-Push, or: Sending from Server to Client without a request from the Client.
+# Push, or: Sending from Server to Client without a request from the Client.
 
 Ofcourse, you can simply realize this, by adding sub-routines, that handle stuff and than send stuff, but you can also use the internal Registration. Now, what do i mean?
 
@@ -52,4 +52,49 @@ The first one is to be used in Resource-poor environments. As the Cache used is 
 
 ----
 
-TODO: Make an gerneric observer!
+# Push without cache or registration requirements
+
+Of course, NetCom2 provides multiple other ways of sending something to multiple/all clients.
+
+The first (and most clean) way, would be to use and maintain a custom "User" Object, which is decoupled using an Inteface. This User would aggregate the (Session)[https://github.com/ThorbenKuck/NetCom2/wiki/Session] and provide functions to interact with a certain user. The Object would be created (once the client connects)[https://github.com/ThorbenKuck/NetCom2/wiki/Client-Handling].
+
+Some design choices however do not allow for that. You could do several other things in this case. But most of them follow this principle:    
+Check the ServerStart ClientList and filter for specific criteria.
+
+You could implement this behaviour manually. It would look like the following:
+
+```java
+ServerStart serverStart = ...
+for(Client client : serverStart.clientList()) {
+    if(matchesCriteria(client)) {
+        // Do something with the client
+    }
+}
+```
+
+This however is already implemented. You could (in theory) use the `Distributor` interface.
+
+The Distributor interface is reached by calling `ServerStart#distribute` and provide multiple functions to send Objects to certain clients. Following is an example of only some of the methods provided by the Distributor:
+
+```java
+ServerStart serverStart = ...
+TestObject object = ...
+Distributor distributor = serverStart.distribute();
+
+// Send to all connected Clients
+distributor.toAll(object);
+// Send to all connected Clients which have a session, that returns on if Session#isIdentified 
+distributor.toAllIdentified(object);
+// Send to all connected Clients which DO NOT meat the criteria
+distributor.toAllExcept(object, session -> session.isIdentified);
+// Send to all connected Clients which DO meat all provided criteria
+distributor.toAllExcept(object, session -> session.getIdentifier().equals("Test"));
+```
+
+As you might have realized, the wording is choosen in a way, which allows for more readability whilst using the functional style.
+
+### Problems
+
+The distributor is not designed to handle other connections. The interface only allows you to send a message over the DefaultConnection, which is automatically established and only closed once the Client disconnects (therefor always present). This is a design choice which might be enhanced in the near future. Currently this framework wants to discourage Connections, this is the reason that the Distributor is limited to the DefaultConnection.
+
+Once NIO is integrated, this feature might be enhanced to allow multiple Connections for the Distributor. NIO will be optionally added, but not enforced until V.2.0
