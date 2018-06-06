@@ -48,7 +48,7 @@ Both result in the Client receiving the new TestObject. Whilst the first seems t
 
 If we saved an instance of TestObject into the Cache bevore the Client send a "registerToServer" request, he will automatically receive the last known object of this. Try to think about those Registrations as a sort of Chanel. What ever happend bevorhand will be send to the Client.
 
-The first one is to be used in Resource-poor environments. As the Cache used is a low-level-cache, meaning a cache that is not handleing the resource (this has to be done outside of this module), i can, if used wrong, be verry verry resource hungry.
+The first one is to be used in Resource-poor environments. As the Cache used is a low-level-cache, meaning a cache that is not handleing the resource (this has to be done outside of this module), it can, if used wrong, be verry verry resource hungry.
 
 ----
 
