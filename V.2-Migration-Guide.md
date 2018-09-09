@@ -6,6 +6,12 @@ The key focus of this Version was, to introduce a more NIO friendly environment.
 
 Most of the important features are still where they are. If you encounter any issue with a wrong import (either the class or the package cannot be found) whilst using a sophisticated IDE (like IntelliJ for example) , try to delete that import and let the IDE find the corresponding class. This should fix most of those issues.
 
+## Backwards Compatibility
+
+The backwards compatibility *cannot* be maintained! V.1.* and V.2.* cannot be used together (i.e. ClientStart of V.1.* and ServerStart of V.2.*).
+
+The reason for that is, that the handshake protocol for the Communication establishment was changed quit a bit. The positive result of that is, that you now may establish Connections from within ClientConnectedHandlers at the ServerStart
+
 ## Adapt your existing Code
 
 ### OnReceiveFamily
