@@ -4,7 +4,7 @@ The key focus of this Version was, to introduce a more NIO friendly environment.
 
 ## Rule of Thumb:
 
-Most of the important features are still where they are. If you encounter any issue with a wrong import (either the class or the package cannot be found) whilst using a sophisticated IDE (like IntelliJ for example) , try to delete that import and let the IDE find the corresponding class.
+Most of the important features are still where they are. If you encounter any issue with a wrong import (either the class or the package cannot be found) whilst using a sophisticated IDE (like IntelliJ for example) , try to delete that import and let the IDE find the corresponding class. This should fix most of those issues.
 
 ## Adapt your existing Code
 
