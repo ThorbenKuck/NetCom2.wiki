@@ -77,3 +77,13 @@ However, you can also provide more informations, like the hub-name and the targe
 #### Note
 
 _This Module is most likely going to be extracted into a separate maven-module with the next release!_    It is no basic functionality and therefor a simple extension.
+
+## Contributing
+
+If you feel compelled to extend NetCom2, but don't want to dive deep into the mythical inner workings and complex mechanisms of NetCom2, you now can provide a simple maven-module/-project that provides an outside extension. In your Project, just create your own Module implementations and provide them to others (for example via maven-central).
+
+Contact any developer, to get your Module featured on this site. You will not get featured, if your Module(s) are extremely bad designed and/or break NetCom2.
+
+No one can force you, but for future improvements of the inner workings of your Module, we highly recommend that you use interfaces as much as possible and (instead of manually creating the new Object, i.e. `Foo foo = new FooImpl`) provide a static factory method within your interface (i.e. `Foo foo = Foo.create()` or `Foo foo = Foo.open(new Bar())`). This allows you, to change names, change signatures and so on, without the need of every developer to adapt to your change. You have way more freedom this way.
+
+A tip to get you started: If you *REALY* need to have the Client, which is associated with the ClientStart, create a package, that is called com.github.thorbenkuck.netcom2.network.client, insert your module here and now you can cast to the NativeClientStart, which provides a Method called .getClient(). *HOWEVER*: If you do this, with any future release, your Code might break!
