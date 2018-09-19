@@ -10,7 +10,7 @@ Most of the important features are still where they are. If you encounter any is
 
 The backwards compatibility *cannot* be maintained! V.1.* and V.2.* cannot be used together (i.e. ClientStart of V.1.* and ServerStart of V.2.*).
 
-The reason for that is, that the handshake protocol for the Communication establishment was changed quit a bit. The positive result of that is, that you now may establish Connections from within ClientConnectedHandlers at the ServerStart
+The reason for that is, that the [handshake protocol for the Communication establishment](https://github.com/ThorbenKuck/NetCom2/wiki/Connections#communication-mechanism) was changed quit a bit. The positive result of that is, that you now may establish Connections from within ClientConnectedHandlers at the ServerStart.
 
 ## Adapt your existing Code
 
