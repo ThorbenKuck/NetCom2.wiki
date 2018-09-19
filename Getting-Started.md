@@ -71,8 +71,8 @@ public class Client {
             e.printStackTrace();
             System.exit(1);
         }
-        
-        clientStart.send().objectToServer(new TestObject("Hello"));
+        Sender sender  = Sender.open(clientStart);
+        sender.objectToServer(new TestObject("Hello"));
     }
 }
 ```
@@ -130,7 +130,7 @@ Of course you could add as many handlers as you like to this Pipeline.
 If you are wondering, the Lambda <code>(session, o) -> {}</code> is replacing an OnReceive interface.
 
 2. We send an TestObject from the Client to the Server.
-With the line <code>clientStart.send().objectToServer(new TestObject("Hello"));</code> we send a new instance of TestObject to the Server.
+With the line <code>sender.objectToServer(new TestObject("Hello"));</code> we send a new instance of TestObject to the Server.
 
 ----
 
