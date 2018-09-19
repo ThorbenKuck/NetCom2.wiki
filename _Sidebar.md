@@ -17,7 +17,6 @@
     - [PreInstalled Logging](https://github.com/ThorbenKuck/NetCom2/wiki/Preinstalled-Logging)
 - [ClientHandling](https://github.com/ThorbenKuck/NetCom2/wiki/Client-Handling)
 - [Session](https://github.com/ThorbenKuck/NetCom2/wiki/Session)
-    - [Session-Events](https://github.com/ThorbenKuck/NetCom2/wiki/Session-Events)
 
 ----
 
@@ -30,6 +29,11 @@
 - [Serialization](https://github.com/ThorbenKuck/NetCom2/wiki/Serialization)
 - [HeartBeat](https://github.com/ThorbenKuck/NetCom2/wiki/HeartBeat)
 - [Advanced-RMI](https://github.com/ThorbenKuck/NetCom2/wiki/Advanced-RMI)
+
+----
+
+**Outdated**
+- [Session-Events](https://github.com/ThorbenKuck/NetCom2/wiki/Session-Events)
 
 ----
 
