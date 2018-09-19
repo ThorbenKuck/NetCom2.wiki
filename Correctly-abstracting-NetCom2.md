@@ -91,17 +91,19 @@ import java.util.function.BiConsumer;
 public class Server {
 
     private final ServerStart serverStart;
+    private final RemoteObjectRegistration registration;
     private final ExecutorService threadPool = Executors.newSingleThreadScheduledExecutor();
     private final Map<Session, User> mapping = new HashMap<>();
 
     public Server(int port) {
         serverStart = ServerStart.at(port);
+        registration = RemoteObjectRegistration.open(serverStart);
         serverStart.addClientConnectedHandler(this::connected);
     }
 
     private void connected(Client client) {
         mapping.put(client.getSession(), new NetCom2User(client.getSession()));
-        client.addDisconnectedHandler(mapping.remove(client.getSession()));
+        client.addDisconnectedHandler(disconnected -> mapping.remove(client.getSession()));
     }
 
     public void launch() {
@@ -123,14 +125,15 @@ public class Server {
     }
 
     public void ifObjectArrieves(BiConsumer<User, Object> consumer) {
-        serverStart.getCommunicationRegistration().addDefaultCommunicationHandler((session, o) -> {
+        serverStart.getCommunicationRegistration()
+            .addDefaultCommunicationHandler((session, o) -> {
                 User user = mapping.get(session);
                 consumer.accept(user, o);
             });
     }
 
     public <T> void exposeToClient(T o, Class<T> identifier) {
-        serverStart.remoteObjects().register(o, identifier);
+        registration.register(o, identifier);
     }
 }
 ```
@@ -144,9 +147,13 @@ import java.util.function.BiConsumer;
 public class Client {
 
     private final ClientStart clientStart;
+    private final Sender sender;
+    private final RemoteObjectFactory factory;
 
     public Client(final String s, int port) {
         this.clientStart = ClientStart.at(s, port);
+        this.sender = Sender.open(clientStart);
+        this.factory = RemoteObjectFactory.open(clientStart);
     }
 
     public void connect() {
@@ -158,7 +165,7 @@ public class Client {
     }
 
     public void send(Object o) {
-        clientStart.send().objectToServer(o);
+        sender.objectToServer(o);
     }
 
     public void ifObjectArrives(BiConsumer<Client, Object> objectConsumer) {
@@ -166,7 +173,7 @@ public class Client {
     }
 
     public <T> T askFromServer(Class<T> clazz) {
-        return clientStart.getRemoteObject(clazz);
+        return factory.create(clazz);
     }
 }
 ```
@@ -181,7 +188,7 @@ At the Server class, we introduced the User interface, which will be injected, w
 
 ## Considerations
 
-This abstraction of NetCom2 greatly reduces the access to certain APIs. You basicall only have an over-network EventBus. This might be a good thing (and exactly what you want), but other things are harder to abstract.
+This abstraction of NetCom2 greatly reduces the access to certain APIs. You basically only have an over-network EventBus. This might be a good thing (and exactly what you want), but other things are harder to abstract.
 
 For example, it is harder to come up with a way of abstracting the advanced RMI API.
 
