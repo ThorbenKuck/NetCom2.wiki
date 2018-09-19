@@ -4,27 +4,17 @@ Any Connection has to be established <strong>AFTER</strong> the ClientStart/Serv
 
 ## Default
 
-By default, NetCom2 uses the DefaultConnection. The DefaultConnection uses Sockets, to create a Communication between ClientStart and ServerStart. Please note, that using multiple Sockets per client is expensive.
+By default, NetCom2 uses the DefaultConnection. The DefaultConnection is a Class, that identifies the Connection, as an Connection, that is established at the point the ClientStart and the ServerStart initially connect. Please note, that using multiple Sockets per client is expensive.
 
 ------
 
 ## A Connection
 
-A connection consits of 3 parts: a SendingService, a ReceivingService and a Key
+A connection is an interface, which represents a Socket-connection. Connections by default can be either TCP, UDP and NIO.
 
- - The Key is nessecary to identify the connection, so it can be used. It is a class object, because i want to ensure, it can be send over the network.
- - The SendingService is responsible for writing objects to the target of the connection.
- - The ReceivingService is reponsible for receivin object from the target of the connection.
+**Before diving into the different existing Connection-Types, let me state, that the UDP-Connection is currently in an experimental state. This should not be used by now, especially at the Server side!**
 
-The process of establishing a new Connection requires the following Objects:
- - NewConnectionRequest
- - NewConnectionInitializer
-
-If you want to establish a new connection between ServerStart and ClientStart, you can establish it at the Clientside or the Serverside. Establishing a new Connection is a chain of Requests and Responses between the ClientStart and ServerStart. If you establish a connection at the client side, the first action is sending a NewConnectionRequest.class to the server side. This is the only difference between client and server side connection establishment. The Server echos this Request back to the Client, and marks this connection as to be prepared. Than, the client establishes the new connection under a given key. In the traditional sense, it establishes the socket connection. Please note, that at the ServerSide, a new client is going to be created!
-
-The second thing is, that the ClientStart and the ServerStart start a Handshake over the new connection. The Handshake is started at the serverside. The client is on hold, while the handshake is not complete. With the receiving of the Ping, the client receives a Identifier. If the DefaultConnection is already established, this key is marked as false and the client continues.
-
-The third and last thing is the sending of a NewConnectionInitializer over the newly created connection, starting at the clientside. This initilizer contains the false id of the clientside. The serverside than merges those clients and sets the connections. After that, it releases all threads, waiting for the new connection amd echos the initializer back to the clientside. After receiving this callback, the client also releases all waiting threads.
+The TCP Connection 
 
 ------
 
