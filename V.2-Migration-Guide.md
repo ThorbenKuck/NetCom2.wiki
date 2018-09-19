@@ -24,7 +24,7 @@ Take this OnReceiveTriple as an example:
 package example;
 
 import com.github.thorbenkuck.netcom2.network.shared.Session;
-import com.github.thorbenkuck.netcom2.network.shared.comm.OnReceive;
+import com.github.thorbenkuck.netcom2.network.shared.comm.OnReceiveTripple;
 import com.github.thorbenkuck.netcom2.network.shared.clients.Connection;
 
 class TestHandler implements OnReceiveTriple<TestObject> {
