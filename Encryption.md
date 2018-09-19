@@ -13,8 +13,9 @@ EncryptionAdapter encrypt = ...
 DecryptionAdapter decrypt = ...
 
 serverStart.addClientConnectedHandler(client -> {
-    client.setEncryptionAdapter(encrypt);
-    client.setDecryptionAdapter(decrypt);
+    ObjectHandler handler = client.objectHandler();
+    objectHandler.addEncryptionAdapter(encrypt);
+    objectHandler.addDecryptionAdapter(decrypt);
 });
 ```
 
@@ -26,8 +27,8 @@ If you want to add an simple caesar cipher and you have the methods <code>ciper(
 ServerStart serverStart = ...
 
 serverStart.addClientConnectedHandler(client -> {
-    client.setEncryptionAdapter(string -> cypher(string, 3));
-    client.setDecryptionAdapter(string -> decypher(string, 3));
+    client.objectHandler().addEncryptionAdapter(string -> cypher(string, 3));
+    client.objectHandler().addDecryptionAdapter(string -> decypher(string, 3));
 });
 ```
 
