@@ -227,12 +227,21 @@ _NOTE!_ It would be a bad idea, to keep using this deprecated version. The whole
 Since NetCom2 is interface driven, it makes no sense to have a interface package. The following interfaces are still present, but deprecated and not used anymore:
 
  * ClientConnectedHandler    The ClientConnectedHandler is connected to the Clients. Therefor it has been relocated to the `com.github.thorbenkuck.netcom2.network.shared.clients` package. The old one is no longer used and your code may be broken. (If you used a lambda instead of an implementations of this interface, you do not need to do anything)
- * Connector    This interface is no longer needed, because of the redesign, to introduce NIO.
- * DecrytionAdapter    This interface has been relocated to the package `com.github.thorbenkuck.netcom2.network.shared`
- * EncrytionAdapter    This interface has been relocated to the package `com.github.thorbenkuck.netcom2.network.shared`
- * Launch     This interface, which is used by both the ServerStart and the ClientStart, has been relocated from 
- * DecrytionAdapter    This interface has been relocated to the package `com.github.thorbenkuck.netcom2.network.interfaces` to `com.github.thorbenkuck.netcom2.interfaces`. This Interface may be associated with more than just Network stuff.
- * Logging     See above.
- * NetworkInterface     This interface represents an entry point for a network communication. This does not mean, that only things within the network package can establish network communication. More specific, with the introduction of the `com.github.thorbenkuck.netcom2.services`, there is another package, that does allow network communication. Therefor it has been relocated to `com.github.thorbenkuck.netcom2.interfaces`.
- * ReceivingService     Is no longer needed, because of the redesign.
- * SendingService     Is no longer needed, because of the redesign.
+ * Connector    
+This interface is no longer needed, because of the redesign, to introduce NIO.
+ * DecrytionAdapter    
+This interface has been relocated to the package `com.github.thorbenkuck.netcom2.network.shared`
+ * EncrytionAdapter    
+This interface has been relocated to the package `com.github.thorbenkuck.netcom2.network.shared`
+ * Launch     
+This interface, which is used by both the ServerStart and the ClientStart, has been relocated from 
+ * DecrytionAdapter    
+This interface has been relocated to the package `com.github.thorbenkuck.netcom2.network.interfaces` to `com.github.thorbenkuck.netcom2.interfaces`. This Interface may be associated with more than just Network stuff.
+ * Logging     
+See above.
+ * NetworkInterface     
+This interface represents an entry point for a network communication. This does not mean, that only things within the network package can establish network communication. More specific, with the introduction of the `com.github.thorbenkuck.netcom2.services`, there is another package, that does allow network communication. Therefor it has been relocated to `com.github.thorbenkuck.netcom2.interfaces`.
+ * ReceivingService     
+Is no longer needed, because of the redesign.
+ * SendingService     
+Is no longer needed, because of the redesign.
