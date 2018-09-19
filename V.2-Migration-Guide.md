@@ -187,7 +187,7 @@ ClientStart.nio(clientAddress);
 ClientStart.tcp(hostName, port);
 ClientStart.tcp(clientAddress);
 ClientStart.as(clientAddress, /* ... */);
-ClientStart.finLocalServer(port);
+ClientStart.findLocalServer(port);
 ```
 
 calling .at is now a synonymy for .nio, which is the java NIO-Driven design. TCP is old IO and uses a custom Thread for reading. Previously each Connection had a custom Thread for writing as well. This has been replaced with the NetComThreadPool, which allows for Runnables to be run by Worker-Processes.
@@ -203,6 +203,12 @@ On the other hand, calling .findLocalServer will use the new ServiceDiscoverer, 
 ### Relocations
 
 The following Classes have been relocated:
+
+#### CommunicationRegistration
+
+The CommunicationRegistration was previously found within the package `com.github.thorbenkuck.netcom2.network.shared.comm` and is now found within the package `com.github.thorbenkuck.netcom2.network.shared.`.
+
+The comm package is meant for the actual communications. The CommunicationRegistration is only meant to aggregate said Communications. This is a bit of a kontroverse change, but we fell like this is the right thing.
 
 #### Session
 
