@@ -151,6 +151,15 @@ This class will simply delegate the calls. So, now lets actually create the Serv
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import com.github.thorbenkuck.netcom2.exceptions.ClientConnectionFailedException;
+import com.github.thorbenkuck.netcom2.exceptions.StartFailedException;
+import com.github.thorbenkuck.netcom2.network.server.RemoteObjectRegistration;
+import com.github.thorbenkuck.netcom2.network.server.ServerStart;
+
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 public class RMIServer {
 
     private final ServerStart serverStart;
@@ -174,8 +183,9 @@ public class RMIServer {
     }
 
     public void run() {
-        serverStart.remoteObjects()
-            .register(new ServerInternationalization(), Internationalization.class);
+        RemoteObjectRegistration remoteObjectRegistration = RemoteObjectRegistration.open(serverStart);
+        remoteObjectRegistration.register(new ServerInternationalization(), Internationalization.class);
+
         try {
             serverStart.launch();
         } catch (StartFailedException e) {
@@ -194,6 +204,7 @@ So, lastly, let's create the Client:
 ```java
 import com.github.thorbenkuck.netcom2.exceptions.StartFailedException;
 import com.github.thorbenkuck.netcom2.network.client.ClientStart;
+import com.github.thorbenkuck.netcom2.network.client.RemoteObjectFactory;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -219,8 +230,9 @@ public class RMIClient {
             return;
         }
 
-        Internationalization languages = clientStart.getRemoteObjectFactory()
-                        .create(Internationalization.class, new LocalInternationalization());
+        RemoteObjectFactory factory = RemoteObjectFactory.open(clientStart);
+
+        Internationalization languages = factory.create(Internationalization.class, new LocalInternationalization());
 
         final List<Language> languagesList = languages.getAvailableLanguages();
         final List<String> identifiers = languages.getAvailableIdentifier();
@@ -255,7 +267,7 @@ public class RMIClient {
 }
 ```
 
-Right here, we do not realy do some Internationalization. We do a prove of work. What you would do, inside your code, where to use the identifier and (if needed) request the String from the RemoteObject.
+Right here, we do not really do some Internationalization. We do a prove of work. What you would do, inside your code, where to use the identifier and (if needed) request the String from the RemoteObject.
 
 So, what exactly is the advantage?  
 First of, the Client does not know, what is what. All he knows is, where to ask.  
@@ -265,6 +277,6 @@ Of course, it would be of benefit to send the Map at some point, so that we migh
 
 # Other programming languages
 
-Since the protocoll for the advanced RMI API allows for other languages to accept this RMI-requests, it is possible to hook up with other languages.
+Since the protocol for the advanced RMI API allows for other languages to accept this RMI-requests, it is possible to hook up with other languages.
 
 However, i will not provide an example just now. This will come in the near future.
