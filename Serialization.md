@@ -2,7 +2,7 @@
 
 ## About
 
-Serialization is added like encryption to an Client and is even across all Connections. Serialization is the process of turning an Object into an String, that can be send over the Network and DeSerialization is the opposit, receiving an String and creating an Object based upon an String, received over the Network.
+Serialization is added like encryption to an Client and is even across all Connections. Serialization is the process of turning an Object into an String, that can be send over the Network and DeSerialization is the opposite, receiving an String and creating an Object based upon an String, received over the Network.
 
 Like the encryption, you should use the same Serialization at the ClientStart and at the ServerStart, so that the ClientStart can understand what the Server sends and vise versa.
 
@@ -14,12 +14,13 @@ SerializationAdapter serialize = ...
 DeSerializationAdapter deSerialize = ...
 
 serverStart.addClientConnectedHandler(client -> {
-    client.setMainSerializationAdapter(serialize);
-    client.setMainDeSerializationAdapter(deSerialize);
+    ObjectHandler handler = client.objectHandler();
+    handler.setMainSerialization(serialize);
+    handler.setMainDeSerialization(deSerialize);
 });
 ```
 
-Since you might use more than one Serialization for Objects, the serialization is devided into 2 seperate spaces.    
+Since you might use more than one Serialization for Objects, the serialization is divide into 2 separate spaces.    
 First of there is the Main(De)SerializationAdapter. This should be the statistically most used (De)Serialization. The Main(De)SerializationAdapter is asked first to serialize the Object, that should be send over the network or was received from the network.    
 If an SerializationFailedException is thrown inside of the Adapter, the Connections is trying to (De)Serialize the Object/String using the so called Fallback-Stack. You can add an Serialization by stating:
 
@@ -34,7 +35,7 @@ serverStart.addClientConnectedHandler(client -> {
 });
 ```
 
-It will keep asking the next Adapter until no SerializationFailedException is thrown. If it cannot find any suited Adapter, it will print the whole stacktrace, of all so catched SerializationFailedException and abbort the communication.
+It will keep asking the next Adapter until no SerializationFailedException is thrown. If it cannot find any suited Adapter, it will print the whole stacktrace, of all so catched SerializationFailedException and abort the communication.
 
 ## Applications
 
@@ -57,13 +58,14 @@ DeSerializationAdapter deSerialize = string -> {
     }
     String json = stringArray[1];
     gson.fromJson(json, clazz);
-}
+};
 
 serverStart.addClientConnectedHandler(client -> {
-    client.setMainSerializationAdapter(serialize);
-    client.setMainDeSerializationAdapter(deSerialize);
-    client.addFallbackSerializationAdapter(SerializationAdapter.getDefaultJavaSerialization());
-    client.addFallbackDeSerializationAdapter(DeSerializationAdapter.getDefaultJavaSerialization());
+    ObjectHandler handler = client.objectHandler();
+    handler.setMainSerialization(serialize);
+    handler.setMainDeSerialization(deSerialize);
+    handler.addFallbackSerializationAdapter(new JavaSerializationAdapter());
+    handler.addFallbackDeSerializationAdapter(new JavaDeserializationAdapter());
 });
 ```
 
