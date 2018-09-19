@@ -19,7 +19,7 @@ while(someCondition) {
 
 ## ClientStart specifications
 
-While using NetCom2, you may experience some dificulties getting the Client to do what you want. Take the following example:
+While using NetCom2, you may experience some difficulties getting the Client to do what you want. Take the following example:
 
 ```java
 class Test {
@@ -29,7 +29,7 @@ class Test {
                        .register(TestObject.class)
                        .addFirst(System.out::println);
         clientStart.launch();
-        clientStart.send()
+        Sender.open(clientStart)
                        .objectToServer(new TestObject("hi!));
     }
 }
@@ -59,4 +59,4 @@ Absolutely do use the Session that is injected upon receiving an object. It will
 
 ## Send Message-Object from the Server to a/all/some Client(s)
 
-This is possible, due to the <code>Distributor</code> interface. You can get it, via: <code>ServerStart.distribute()</code>. It provides some function like <code>toSpecific()</code>, <code>toAll()</code> and <code>toAllExcept()</code>. Those functions utilize the Java 1.8 predicate.
+This is possible, due to the <code>Distributor</code> interface. You can use it, via: <code>Distributor.open(serverStart);</code>. It provides some function like <code>toSpecific()</code>, <code>toAll()</code> and <code>toAllExcept()</code>. Those functions utilize the Java 1.8 predicate.
