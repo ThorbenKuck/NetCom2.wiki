@@ -1,6 +1,6 @@
 This Framework enables you to use a generic [Remote Method Invocation (RMI)](https://en.wikipedia.org/wiki/Java_remote_method_invocation). 
 
-The advantages over the [Java RMI](https://docs.oracle.com/javase/7/docs/technotes/guides/rmi/hello/hello-world.html) is, that NetCom2 utilizes Proxys (therefor is generic) and its own communication mechanism (therefor is easyli changable back to a reactive style). Changing the serialization, changing from RMI to reactive style and even cutting the RMI out completely is way more easy than if you where using the Java RMI. Even the Encryption is applied to the NetCom2-RMI. Even further, those RemoteObjects do allow you, to define fallbacks, if the Object is not registered at the Server or if the Connection is terminated.
+The advantages over the [Java RMI](https://docs.oracle.com/javase/7/docs/technotes/guides/rmi/hello/hello-world.html) is, that NetCom2 utilizes Proxys (therefor is generic) and its own communication mechanism (therefor is easily changeable back to a reactive style). Changing the serialization, changing from RMI to reactive style and even cutting the RMI out completely is way more easy than if you where using the Java RMI. Even the Encryption is applied to the NetCom2-RMI. Even further, those RemoteObjects do allow you, to define fallback objects, if the Object is not registered at the Server or if the Connection is terminated.
 
 Most _important_ however is, that the design of this RMI allows for other languages to hook up to this RMI. An Example with PHP and Javascript had been done, but quick and dirty. In the (hopefully near) future, i will add examples for that and eventually create NetCom2 for other languages.
 
@@ -22,7 +22,8 @@ class ExampleClient {
         ClientStart clientStart = ClientStart.at(4444);
         clientStart.launch();
 
-        TestInterface test = clientStart.getRemoteObject(Test.class);
+        RemoteObjectFactory factory = RemoteObjectFactory.open(clientStart);
+        TestInterface test = factory.getRemoteObject(Test.class);
     }
 }
 ```
@@ -36,7 +37,8 @@ class ExampleServer {
 
     public static void main(String[] args) throws Exception {
         ServerStart serverStart = ServerStart.at("localhost", 4444);
-        serverStart.remoteObjects().register(testObject, TestInterface.class);
+        RemoteObjectRegistration registration = RemoteObjectRegistration.open(serverStart);
+        registration.register(testObject, TestInterface.class);
         serverStart.launch();
         serverStart.acceptAllNextClients();
     }
@@ -58,7 +60,8 @@ class ExampleClient {
         ClientStart clientStart = ClientStart.at(4444);
         clientStart.launch();
 
-        TestInterface test = clientStart.getRemoteObject(Test.class);
+        RemoteObjectFactory factory = RemoteObjectFactory.open(clientStart);
+        TestInterface test = factory.getRemoteObject(Test.class);
         System.out.println(test.getHelloWorld());
     }
 }
@@ -70,7 +73,7 @@ We will see the output
 Hello World
 ```
 
-This means, if we change the behaviour of the private inner class TestImpl at the ServerExample, we change the result that the Client gets, without the need to change the signature of the Interface, or of the Implementation and therefor recompiling the Client/Server.
+This means, if we change the behavior of the private inner class TestImpl at the ServerExample, we change the result that the Client gets, without the need to change the signature of the Interface, or of the Implementation and therefor recompiling the Client/Server.
 
 By Default, any thrown Exception is passed to the Client. This means, the Stacktrace of those Exceptions is the Stacktrace of the Server! To prohibit this, take a look at the provided Annotations.
 
@@ -95,7 +98,7 @@ registration.hook(impl); // 3
 
 2: registers an Object by stating <code>register(Object, Class...)</code>. This will result in the Object beeing registered as all of the Classes provided and it will be executed, if any of those classes are requested by the Client.
 
-Note: This allows you to state any Object followed by any class. This is done, because of possible heap polution problems with generic types. The procedure does a assignable check at runtime, so do not state just any class as the registered type. 
+Note: This allows you to state any Object followed by any class. This is done, because of possible heap pollution problems with generic types. The procedure does a assignable check at Runtime, so do not state just any class as the registered type. 
 
 3: registers an Object by stating <code>hook(Object)</code>. This means, the provided Object will be registered by its class, its super class and all of its implementing Interfaces.
 
@@ -103,7 +106,7 @@ Note: This allows you to state any Object followed by any class. This is done, b
 
 ## Fallbacks
 
-The basic idea of an RMI is, that whatever is using ths RemoteObject does not know about the Network and just wants to do some work. If you use the Java-RMI, an Exception is thrown, if the RemoteObject is not registered. NetCom2 does not. NetCom2 allows you to define, what a RemotObject should do, if the Remote-Implementation of that Object is not reachable for any reason.
+The basic idea of an RMI is, that whatever is using the RemoteObject does not know about the Network and just wants to do some work. If you use the Java-RMI, an Exception is thrown, if the RemoteObject is not registered. NetCom2 does not. NetCom2 allows you to define, what a RemotObject should do, if the Remote-Implementation of that Object is not reachable for any reason.
 
 By default, the RemoteObject throws an <code>RemoteObjectNotRegisteredException</code>, if the RemoteImplementation is not reachable.
 
@@ -121,13 +124,14 @@ Note: Since a Runnable has no return value, the RemoteObject will always return 
 
 ### Setting a Fallback
 
-For setting a Fallback, you have to tell the <code>RemoteObjectFactory</code> what fallback to use. Basically, calling <code>ClientStart#getRemoteObject(Class)</code> is a shortcut for <code>ClientStart#getRemoteObjectFactory#create(Class)</code>.
+For setting a Fallback, you have to tell the <code>RemoteObjectFactory</code> what fallback to use.
 
 So, first of, you may set a Default fallback (which is a runnable) like this:
 
 ```java
 ClientStart clientStart = ...
-clientStart.getRemoteObjectFactory().setDefaultFallback(() -> {
+RemoteObjectFactory fatory = RemoteObjectFactory.open(clientStart);
+fatory.setDefaultFallback(() -> {
     // what to do, if the RemoteImplementation is not reachable
 });
 ```
@@ -136,7 +140,8 @@ This Runnable is now the default Fallback for any RemoteObject. If you want to h
 
 ```java
 ClientStart clientStart = ...
-clientStart.getRemoteObjectFactory().setFallback(Foo.class, () -> {
+RemoteObjectFactory fatory = RemoteObjectFactory.open(clientStart);
+factory.setFallback(Foo.class, () -> {
     // what to do, if the RemoteImplementation is not reachable
 });
 ```
@@ -145,7 +150,8 @@ If such a fallback is set, the default Fallback will be ignored. Now, that you s
 
 ```java
 ClientStart clientStart = ...
-clientStart.getRemoteObjectFactory().setFallbackInstance(Foo.class, new LocalFooInstance());
+RemoteObjectFactory fatory = RemoteObjectFactory.open(clientStart);
+factory.setFallbackInstance(Foo.class, new LocalFooInstance());
 ```
 
 Once provided, the RemoteObjectFactory will inject this instance into the FooRemoteObject and ignore both the defaultFallback, as well as our Fallback runnable. Using local instances has a hughe advantage, because you may cache last computed results and use them once the RemoteImplementation is not reachable. This means your code will work just like before, without breaking because null is returned.
@@ -154,8 +160,9 @@ If you have a RemoteObject, that is speciall and should not use any previously p
 
 ```java
 ClientStart clientStart = ...
-clientStart.getRemoteObjectFactory().create(Foo.class, new LocalFooInstance());
-clientStart.getRemoteObjectFactory().create(RemoteTestInterface.class, (Runnable) () -> {
+RemoteObjectFactory fatory = RemoteObjectFactory.open(clientStart);
+factory.create(Foo.class, new LocalFooInstance());
+factory.create(RemoteTestInterface.class, (Runnable) () -> {
     // what to do, if the RemoteImplementation is not reachable
 });
 ```
@@ -203,8 +210,9 @@ With this annotation, the following would be true:
 
 ```java
 ClientStart clientStart = ...
-Foo foo = clientStart.getRemoteObject(Foo.class);
-Foo foo2 = clientStart.getRemoteObject(Foo.class);
+RemoteObjectFactory fatory = RemoteObjectFactory.open(clientStart);
+Foo foo = factory.getRemoteObject(Foo.class);
+Foo foo2 = factory.getRemoteObject(Foo.class);
 
 System.out.println(foo.equals(foo2));
 ```
@@ -229,10 +237,11 @@ So any Object, that would override this instance at <code>ServerStart#remoteObje
 
 ```java
 ServerStart serverStart = ...
-serverStart.remoteObjects().register(new ServerFooImpl(), Foo.class);
+RemoteObjectRegistration registration = RemoteObjectRegistration.open(serverStart);
+registration.register(new ServerFooImpl(), Foo.class);
 ```
 
-Note: If you are using <code>hook</code>, this might be an unwanted behaviour. Be carefull where to use hook.
+Note: If you are using <code>hook</code>, this might be an unwanted behavior. Be careful where to use hook.
 
 ------
 
@@ -250,7 +259,7 @@ Example follows in the far future. I have to study in the mean time, sorry.
 
 <del>At the current point in time, `ClientStart#getRemoteObject` will always create this proxy, whether or not the implementation is registered at the Server-side or not. An RemoteException will be thrown, if any method of the Proxy is called and the real Object is not registered at the ServerSide.</del>
 
-<del>This behaviour is implemented, so that in the future, an error-handling my be implemented and the real instances at the Server-side may be interchanged or completly removed at runtime, without fiddling with the ClientStart. </del>
+<del>This behavior is implemented, so that in the future, an error-handling my be implemented and the real instances at the Server-side may be interchanged or completely removed at Runtime, without fiddling with the ClientStart. </del>
 
 <del>Planned is also, that those Proxies may be created with a Fallback. Like "If the Client has no registration for that Object, do this". This might look like the following:</del>
 
@@ -278,3 +287,5 @@ clientStart.remoteObjectFactory().create(Foo.class);
 </del>
 
 <ins>A mix between the two has been implemented with v.0.4.1. Hence the RemoteObjectFactory allows for multiple fallback types. The reason is, that those remote-objects should work even if the RemoteInstance is not reachable. If the connection to the Server is lost for example, you may use a fallback instance, until the connection is re established.</ins>
+
+<ins>As of Version 2.0, the RemoteObjectRegistration and the RemoteObjectFactory have been extracted into custom Modules</ins>
