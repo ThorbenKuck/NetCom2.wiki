@@ -1,6 +1,7 @@
 - [Home](https://github.com/ThorbenKuck/NetCom2/wiki)
 - [Motivation](https://github.com/ThorbenKuck/NetCom2/wiki/Motivation)
 - [Getting started](https://github.com/ThorbenKuck/NetCom2/wiki/Getting-Started)
+- [V.2 Migration Guide](https://github.com/ThorbenKuck/NetCom2/wiki/V.2-Migration-Guide)
 
 ----
 
