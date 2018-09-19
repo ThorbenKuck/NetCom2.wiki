@@ -24,16 +24,16 @@
 - [Connections](https://github.com/ThorbenKuck/NetCom2/wiki/Connections)
     - [Considerations](https://github.com/ThorbenKuck/NetCom2/wiki/Considerations)
     - [Routes](https://github.com/ThorbenKuck/NetCom2/wiki/Connection-Routes)
-- [Socket manipulation](https://github.com/ThorbenKuck/NetCom2/wiki/Socket-creation)
 - [Encryption](https://github.com/ThorbenKuck/NetCom2/wiki/Encryption)
 - [Serialization](https://github.com/ThorbenKuck/NetCom2/wiki/Serialization)
-- [HeartBeat](https://github.com/ThorbenKuck/NetCom2/wiki/HeartBeat)
 - [Advanced-RMI](https://github.com/ThorbenKuck/NetCom2/wiki/Advanced-RMI)
 
 ----
 
 **Outdated**
 - [Session-Events](https://github.com/ThorbenKuck/NetCom2/wiki/Session-Events)
+- [Socket manipulation](https://github.com/ThorbenKuck/NetCom2/wiki/Socket-creation)
+- [HeartBeat](https://github.com/ThorbenKuck/NetCom2/wiki/HeartBeat)
 
 ----
 
