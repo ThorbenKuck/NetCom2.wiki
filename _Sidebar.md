@@ -27,6 +27,8 @@
 - [Encryption](https://github.com/ThorbenKuck/NetCom2/wiki/Encryption)
 - [Serialization](https://github.com/ThorbenKuck/NetCom2/wiki/Serialization)
 - [Advanced-RMI](https://github.com/ThorbenKuck/NetCom2/wiki/Advanced-RMI)
+- [Service Discovery](https://github.com/ThorbenKuck/NetCom2/wiki/Service-Discovery)
+- [Extensions](https://github.com/ThorbenKuck/NetCom2/wiki/Module-based-extensions)
 
 ----
 
@@ -39,6 +41,10 @@
 
 **Further Reading**
 - [Projects, currently using NetCom2](https://github.com/ThorbenKuck/NetCom2/wiki/Projects,-currently-using-NetCom2)
+
+----
+**Versions explained**
+- [Version 2](https://github.com/ThorbenKuck/NetCom2/wiki/Version-2.0)
 
 ----
 
