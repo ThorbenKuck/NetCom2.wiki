@@ -14,9 +14,63 @@ A connection is an interface, which represents a Socket-connection. Connections 
 
 **Before diving into the different existing Connection-Types, let me state, that the UDP-Connection is currently in an experimental state. This should not be used by now, especially at the Server side!**
 
-The TCP Connection 
+### TCP
+
+The TCP Connection uses the Java Socket implementations, to establish TCP-Connections between the ServerStart and the ClientStart. You can establish a ServerStart and a ClientStart, which uses this implementations of TCP like this:
+
+```java
+int port = ...
+String hostname = ....
+ServerStart serverStart = ServerStart.tcp(port);
+ClientStart clientStart = ClientStart.tcp(hostname, port);
+```
+
+A TCPConnection uses a Thread, to listen for incoming messages.
+
+### NIO
+
+Technically speaking, the NIO-Connection is also a TCP-Connection. The difference lies within the used Blocking-Mode. The NIO-Connection is a non-blocking way and utilizes SocketChannels, combined with Selectors. As of Version 2.0, it is the main-connection. Therefore, you can just state the following to establish a NIO connection:
+
+```java
+int port = ...
+String hostname = ....
+ServerStart serverStart = ServerStart.at(port);
+ClientStart clientStart = ClientStart.at(hostname, port);
+```
+
+Both NetworkInterfaces also allow you to specifically request a NIO-Type, by calling the method `nio(/* parameters */)`.
+
+## Connections-Mechanisms
+
+The mechanism, introduced with version 2 is the following:
+
+### ServerStart
+
+The ServerStart uses a `ConnectorCore`, to establish a ServerSocket, to listen for the new Clients. Once connected, a new Connection is created and passed to a EventLoop. Non-Blocking communications EventLoop uses a Selector to find Connections, that aggregate SocketChannels, that has pending data to be read. Within the blocking Communication, this EventLoop passes a Callback to the Connection, which is notified once the extracted Thread reads new Data.
+
+The Blocking-/NonBlocking-EventLoop is defined by which way you created the respecting NetworkInterface.
 
 ------
+
+## Communication Mechanism
+
+Upon calling `launch` or establishing a new Connection, between the ServerStart and ClientStart, the two will exchange a (at least) 5-way Handshake Protocol. It is defined in the following way:
+
+![Connection establishment communication](https://github.com/ThorbenKuck/NetCom2/blob/master/Communication.jpg)
+
+First of, the optional part in which the NewConnectionRequests are send over the Network, is used to signal a new Connection establishment. You can send a NewConnectionRequest from either side and the Response will be the same; A new Connection will be established.
+
+After his, the NewConnectionInitializer ist send from the Client to the Server, which tells the Server what the type of the Connection is. The Connection will then be stored within the Client. Once done, the NewConnectionInitializer will be send back to the Client.
+
+Afterwards, the NewConnectionResponse will be send from the Client to the Server.
+
+The Client responses with a NewConnectionResponse. It contains the current ClientId within it. The Server will afterwards check the ClientId and the connected Client, checking multiple things and lastly answer with a Ping, which contains the ClientId this connected Client should use.
+
+The Ping, which is exchanged between the two is the signal, that the Connection is correctly set and can be used.
+
+If you want to construct a custom Network-Communication, this is what you should implement.
+
+-----
 
 ## Initializing a new connection from the clientside
 
@@ -49,7 +103,7 @@ Awaiting awaiting = client.createNewConnection(key);
 awaiting.synchronize();
 ```
 
-HOWEVER! Do NOT, and i repeat NOT do this in the ClientConnectedHandler! The Connection-Creation mechanism starts with the creation of an new Socket! This means, that if you do the Connection establishment inside of an ClientConnectedHandler, you will have an inifinit recursion until you have no free ports! Use one of the following types:
+To state best practices, use one of the following types:
 
 ### With custom User-Objects
 
@@ -93,4 +147,5 @@ public class Example {
 
 ### Synchronization
 
-Just like at the ClientSide, those creations are asynchronous. The method <code>client.creatNewConnection(Class<?>);</code> will return imedatily and returns an Awaiting instance, to synchronize until the new Connection is established.
+Just like at the ClientSide, those creations are asynchronous. The method <code>client.creatNewConnection(Class<?>);</code> will return immediately and returns an Awaiting instance, to synchronize until the new Connection is established. You can call `synchronize` on it. This method call will block until the Connection is established.
+
