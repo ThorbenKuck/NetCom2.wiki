@@ -28,8 +28,8 @@ We await any TestObject and print it out.
 If we wanted to trigger this, we would do this at NetCom2:
 
 ```java
-clientStart.send()
-           .objectToServer(new TestObject());
+Sender.open(clientStart)
+    .objectToServer(new TestObject());
 ```
 
 And again, translated to the `google.guava.EventBus`:
@@ -101,7 +101,7 @@ or
 ```java
 class AObject {
     ...
-    public void handleTestObject(Connection connection, Session session, TestObject testObject) {
+    public void handleTestObject(ConnectionContext connectionContext, Session session, TestObject testObject) {
         // do something with the TestObject, the Session and the Connection.
     }
 }
@@ -153,8 +153,6 @@ Like the Serialization-Process, you can change nearly every little Detail, like 
 <code>serverStart.addClientConnectedHandler(/* An implementaion of the ClientConnectedHandler-interface */);</code></li>
 <li>DisconnectedHandling: What to do, if a Client disconnects<br />
 <code>client.setDiconnectedHandler(/* An implementation of the DisconnectionHandler */);</code></li>
-<li>[Server]SocketFactory: The Factory, that will create the underlying Socket<br />
-<code>serverStart.setServerSocketFactory(/* An implementation of the Factory<Integer, ServerSocket>-interface */);</code>
 </ul>
 
 All of those (except the Logging-interface) are FunctionalInterface, so that you can use Lambdas and Method-References.
