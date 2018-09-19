@@ -11,7 +11,7 @@ CommunicationRegistration registration = ...
 
 registration.register(TestObject.class)
        .addFirst(testObject -> {...})
-       .withRequirement(session -> {...});
+       .require(session -> {...});
 ```
 
 You might get the current Object injected as well like this:
@@ -21,7 +21,7 @@ CommunicationRegistration registration = ...
 
 registration.register(TestObject.class)
        .addFirst(testObject -> {...})
-       .withRequirement((session, testObject) -> {...});
+       .require((session, testObject) -> {...});
 ```
 
 Only the Connection cannot be used within the requirement. But this does not hinder you, to use external variables or conditions!
@@ -33,7 +33,7 @@ Predicate<SomeObject> otherPredicate = ...
 
 registration.register(TestObject.class)
        .addFirst(testObject -> {...})
-       .withRequirement((session, testObject) -> ... && otherPredicate.test(someObject));
+       .require((session, testObject) -> ... && otherPredicate.test(someObject));
 ```
 
 ## Defining multiple requirements
@@ -47,8 +47,8 @@ CommunicationRegistration registration = ...
 ReceivePipelineCondition<> condition = registration.register(TestObject.class)
        .addFirst(testObject -> {...});
 
-condition.withRequirement(session -> {...});
-condition.withRequirement(session -> {...});
+condition.require(session -> {...});
+condition.require(session -> {...});
 .
 .
 .
@@ -67,15 +67,15 @@ serverStart.getCommunicationRegistration()
       .register(Login.class)
       .addFirst((session, login) -> session.setIdentified(true));
       // only login, if the client isn't logged in already!
-      .withRequirement((session, login) -> !session.isIdentified());
+      .require((session, login) -> !session.isIdentified());
 
 serverStart.getCommunicationRegistration()
       .register(TestObject.class)
       .addFirst(login -> { ... });
       // only execute, if the client is logged in!
-      .withRequirement(session -> session.isIdentified());
-      // Might be written as a method refference
-      .withRequirement(Session::isIdentified());
+      .require(session -> session.isIdentified());
+      // Might be written as a method refference like this:
+      // .require(Session::isIdentified());
 ```
 
 This example is incomplete! It simply believes the Server! This is normally not a good idea. Check the password and username if you want to implement such a mechanism.
@@ -84,14 +84,14 @@ But now, every registration with the requirement Session::isIdentified() will on
 
 ## Considerations
 
-If you use this mechanism, you should not that, just because you have a predicate, which hinders the execution of a certain OnReceive, this Communication is still considered registered within the CommunicationRegistration. Take this example.
+If you use this mechanism, you should note that, just because you have a predicate, which hinders the execution of a certain OnReceive, this Communication is still considered registered within the CommunicationRegistration. Take this example.
 
 ```java
 CommunicationRegistration registration = ...
 
 ReceivePipelineCondition<> condition = registration.register(TestObject.class)
        .addFirst(testObject -> System.out.println("Received: " + testObject))
-       .withRequirement(testObject -> false);
+       .require(testObject -> false);
 ```
 
 You might now expect a `CommunicationNotSpecifiedException` to be thrown, but this is not the case. Since the ReceivePipeline functions as an individual to the CommunicationRegistration, the CommunicationRegistration will just see that there is a ReceivePipeline and run it. But the ReceivePipeline will simply not execute the stated code. So the communication is specified, but does not meet the <b>internal</b> requirements.
