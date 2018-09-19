@@ -1,13 +1,14 @@
 # Push, or: Sending from Server to Client without a request from the Client.
 
-Ofcourse, you can simply realize this, by adding sub-routines, that handle stuff and than send stuff, but you can also use the internal Registration. Now, what do i mean?
+Of course, you can simply realize this, by adding sub-routines, that handle stuff and than send stuff, but you can also use the internal Registration. Now, what do i mean?
 
 As stated in the previous section, the Client can send a "registration" to the Server. This is handled internaly and you are now free to use one of 2 thing. But let's start at the beginning.
 
 Lets assume, the following happend:    
 The Client did the following
 ```java
-clientStart.send().registrationToServer(TestObject.class, new TestObserver());
+Sender sender = Sender.open(clientStart);
+Sender.registrationToServer(TestObject.class, new TestObserver());
 ```    
 and the Test-Observer looks something like this:
 
@@ -35,20 +36,20 @@ class TestObserver extends AbstractCacheObserver<TestObject> {
 }
 ```
 
-Here you see one new thing, the AbstractCacheObserver-class. This class provides you 3 functions, which sectiones an event in the cache into 3 seperate events. Think about it, you can add something new to the cache, update something existing or delete something existing.
+Here you see one new thing, the AbstractCacheObserver-class. This class provides you 3 functions, which sections an event in the cache into 3 separate events. Think about it, you can add something new to the cache, update something existing or delete something existing.
 
-This CacheObserver will be maintained within the ClientStart. In our example, it does nothing else than outputing the events to System.out, this is why we do not save this Observer anywhere else.
+This CacheObserver will be maintained within the ClientStart. In our example, it does nothing else than outputting the events to System.out, this is why we do not save this Observer anywhere else.
 
 And now let's imagine, we wanted to send a new instance of TestObject to all Clients, that wanted to receive said class. Now we have to ways of doing it.
 
-1. <code>serverStart.distribute().toRegistered(new TestObject());</code>
+1. <code>Distributor.open(serverStart).toRegistered(new TestObject());</code>
 2. <code>serverStart.cache().addAndOverride(new TestObject());</code>
 
-Both result in the Client receiving the new TestObject. Whilst the first seems to be an clean and easy to understand method, the second one is to be prefered. Why?
+Both result in the Client receiving the new TestObject. Whilst the first seems to be an clean and easy to understand method, the second one is to be preferred. Why?
 
-If we saved an instance of TestObject into the Cache bevore the Client send a "registerToServer" request, he will automatically receive the last known object of this. Try to think about those Registrations as a sort of Chanel. What ever happend bevorhand will be send to the Client.
+If we saved an instance of TestObject into the Cache before the Client send a "registerToServer" request, he will automatically receive the last known object of this. Try to think about those Registrations as a sort of Chanel. What ever happend beforehand will be send to the Client.
 
-The first one is to be used in Resource-poor environments. As the Cache used is a low-level-cache, meaning a cache that is not handleing the resource (this has to be done outside of this module), it can, if used wrong, be verry verry resource hungry.
+The first one is to be used in Resource-poor environments. As the Cache used is a low-level-cache, meaning a cache that is not handling the resource (this has to be done outside of this module), it can, if used wrong, be very very resource hungry.
 
 ### Considerations
 
@@ -56,7 +57,7 @@ Both methods used for registration based distribution can be combined. For examp
 
 Let's imagine you wanted to implement a chat system. The system want's to greet every new registration to the chat (like saying "Welcome to the global chat"). The can be done, the following way:
 
-First, set an arbitrarry chat message from the System user.
+First, set an arbitrary chat message from the System user.
 
 ```java
 ServerStart serverStart = ...
@@ -106,13 +107,15 @@ We have some sort of ChatManagement, which (in what ever way) handles the provid
 
 ```java
 ClientStart clientStart = ...
-clientStart.send().registrationToServer(GlobalChatMessage.class, new CacheObserver());
+Sender sender = Sender.open(clientStart);
+sender.registrationToServer(GlobalChatMessage.class, new CacheObserver());
 ```
 
-The last thing we do, is that we receive a GlobalChatMessage at the ServerSide, we send it to all registered. Let's expand our previous ServerStart example for that
+The last thing we do, is that we receive a GlobalChatMessage at the Server-Side, we send it to all registered. Let's expand our previous ServerStart example for that
 
 ```java
 ServerStart serverStart = ...
+Distributor distributor = Distributor.open(serverStart);
 serverStart.cache().addAndOverride(new GlobalChatMessage("Welcome to the global chat", SYSTEM_USER.getUserName(), true));
 
 serverStart.getCommunicationRegistration()
@@ -120,14 +123,13 @@ serverStart.getCommunicationRegistration()
      .addLast((session, message) -> {
          // How ever it is done, this should not be taken from the Client itself.
          String username = getUsername(session);
-         serverStart.distribute()
-              .toAllRegistered(new GlobalChatMessage(message.getText(), username, false));
+         distributor.toAllRegistered(new GlobalChatMessage(message.getText(), username, false));
      });
 ```
 
 after both snippets, you would launch both Network modules. The result would be, that once the Client connects, he would receive the message "Welcome to the global chat" and once it or another client sends a GlobalChatMessage to the Server, all Clients connected would receive the message.
 
-This is only an example. The problem with that is, that you normally want to register later to a GlobalChatMessage (maybe only after the client has logged in). But as always, this is only an example to show the funktion. You may send an registration at any point in time, after the ClientStart is launched.
+This is only an example. The problem with that is, that you normally want to register later to a GlobalChatMessage (maybe only after the client has logged in). But as always, this is only an example to show the function. You may send an registration at any point in time, after the ClientStart is launched.
 
 ----
 
@@ -158,22 +160,20 @@ The Distributor interface is reached by calling `ServerStart#distribute` and pro
 ```java
 ServerStart serverStart = ...
 TestObject object = ...
-Distributor distributor = serverStart.distribute();
+Distributor distributor = Distributor.open(serverStart);
 
 // Send to all connected Clients
 distributor.toAll(object);
 // Send to all connected Clients which have a session, that returns on if Session#isIdentified 
 distributor.toAllIdentified(object);
 // Send to all connected Clients which DO NOT meat the criteria
-distributor.toAllExcept(object, session -> session.isIdentified);
+distributor.toAllExcept(object, Session::isIdentified);
 // Send to all connected Clients which DO meat all provided criteria
 distributor.toAllExcept(object, session -> session.getIdentifier().equals("Test"));
 ```
 
-As you might have realized, the wording is choosen in a way, which allows for more readability whilst using the functional style.
+As you might have realized, the wording is chosen in a way, which allows for more readability whilst using the functional style.
 
 ### Problems
 
-The distributor is not designed to handle other connections. The interface only allows you to send a message over the DefaultConnection, which is automatically established and only closed once the Client disconnects (therefor always present). This is a design choice which might be enhanced in the near future. Currently this framework wants to discourage Connections, this is the reason that the Distributor is limited to the DefaultConnection.
-
-Once NIO is integrated, this feature might be enhanced to allow multiple Connections for the Distributor. NIO will be optionally added, but not enforced until V.2.0
+The distributor is not designed to handle other connections. The interface only allows you to send a message over the DefaultConnection, which is automatically established and only closed once the Client disconnects, or if you specifically close it. This is a design choice which might be enhanced in the near future. Currently this framework wants to discourage Connections, this is the reason that the Distributor is limited to the DefaultConnection.
