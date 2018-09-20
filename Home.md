@@ -8,14 +8,14 @@ For more insight into the core-components, take a look at the "Introduction" or 
 
 You are already started and looking for examples/inspirations? Look at the Examples sektion
 
-### About this Framework:
-
 - [Home](https://github.com/ThorbenKuck/NetCom2/wiki)
 - [Motivation](https://github.com/ThorbenKuck/NetCom2/wiki/Motivation)
 - [Getting started](https://github.com/ThorbenKuck/NetCom2/wiki/Getting-Started)
+- [V.2 Migration Guide](https://github.com/ThorbenKuck/NetCom2/wiki/V.2-Migration-Guide)
 
-### Introduction
+----
 
+**Introduction**
 - [The Basics](https://github.com/ThorbenKuck/NetCom2/wiki/The-Basics)
 - [Communication](https://github.com/ThorbenKuck/NetCom2/wiki/Communication)
     - [Pipelining](https://github.com/ThorbenKuck/NetCom2/wiki/Pipelining)
@@ -28,24 +28,38 @@ You are already started and looking for examples/inspirations? Look at the Examp
     - [PreInstalled Logging](https://github.com/ThorbenKuck/NetCom2/wiki/Preinstalled-Logging)
 - [ClientHandling](https://github.com/ThorbenKuck/NetCom2/wiki/Client-Handling)
 - [Session](https://github.com/ThorbenKuck/NetCom2/wiki/Session)
-    - [Session-Events](https://github.com/ThorbenKuck/NetCom2/wiki/Session-Events)
 
-### Advanced
+----
 
+**Advanced**
 - [Connections](https://github.com/ThorbenKuck/NetCom2/wiki/Connections)
     - [Considerations](https://github.com/ThorbenKuck/NetCom2/wiki/Considerations)
-- [Socket manipulation](https://github.com/ThorbenKuck/NetCom2/wiki/Socket-creation)
+    - [Routes](https://github.com/ThorbenKuck/NetCom2/wiki/Connection-Routes)
 - [Encryption](https://github.com/ThorbenKuck/NetCom2/wiki/Encryption)
 - [Serialization](https://github.com/ThorbenKuck/NetCom2/wiki/Serialization)
-- [HeartBeat](https://github.com/ThorbenKuck/NetCom2/wiki/HeartBeat)
 - [Advanced-RMI](https://github.com/ThorbenKuck/NetCom2/wiki/Advanced-RMI)
+- [Service Discovery](https://github.com/ThorbenKuck/NetCom2/wiki/Service-Discovery)
+- [Extensions](https://github.com/ThorbenKuck/NetCom2/wiki/Module-based-extensions)
 
-### Further Reading
+----
 
+**Outdated**
+- [Session-Events](https://github.com/ThorbenKuck/NetCom2/wiki/Session-Events)
+- [Socket manipulation](https://github.com/ThorbenKuck/NetCom2/wiki/Socket-creation)
+- [HeartBeat](https://github.com/ThorbenKuck/NetCom2/wiki/HeartBeat)
+
+----
+
+**Further Reading**
 - [Projects, currently using NetCom2](https://github.com/ThorbenKuck/NetCom2/wiki/Projects,-currently-using-NetCom2)
 
-### Examples
+----
+**Versions explained**
+- [Version 2](https://github.com/ThorbenKuck/NetCom2/wiki/Version-2.0)
 
+----
+
+**Examples**
 - [Echo-Server-Example](https://github.com/ThorbenKuck/NetCom2/wiki/Example:-Echo-Server)    
 - [Abstraction of NetCom2](https://github.com/ThorbenKuck/NetCom2/wiki/Correctly-abstracting-NetCom2)
 - [Custom Encryption](https://github.com/ThorbenKuck/NetCom2/wiki/Custom-Encryption)
