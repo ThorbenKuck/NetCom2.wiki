@@ -76,7 +76,25 @@ If you want to construct a custom Network-Communication, this is what you should
 
 The Connection has two methods to write to it. Both are named write. One takes bytes, another one takes a String.
 
-If you want to write a custom String to the Connection (aka call `connection.write(/* args */)`), make sure, that whatever you pass in there end on "\r\n". This signals to the ConnectionHandler, that the Object is complete. This is done, to compensate the fact, that the message might be split into multiple small sub-packages and therefor also allow to send objects of any size.
+If you want to write a custom message to the Connection (aka call `connection.write(/* args */)`), make sure, that whatever you pass in there end on "\r\n". This signals to the ConnectionHandler, that the Object is complete. This is done, to compensate the fact, that the message might be split into multiple small sub-packages and therefor also allow to send objects of any size.
+
+**For Example:**
+
+If you want to write the message "Hello" to the Connection, you should do it the following way:
+
+```java
+Connection connection = ...
+connection.write("Hello\r\n");
+```
+
+If you want to use bytes, make sure that the byte-array ends with [13, 10]. So, the same example as above would look like this:
+
+```java
+Connection connection = ...
+connection.write(new byte[]{72, 101, 108, 108, 111, 13, 10});
+```
+
+The byte-series of "72, 101, 108, 108, 111" is "Hello" by the way.
 
 -----
 
