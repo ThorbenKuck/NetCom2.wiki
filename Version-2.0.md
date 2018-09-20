@@ -22,7 +22,7 @@ With Version 2.0, the list is long. We extended upon modularity, made naming con
 
 Within the core, we changed the base [handshake](https://github.com/ThorbenKuck/NetCom2/wiki/Connections#communication-mechanism) between the ClientStart and the ServerStart. This was a harsh thing for us to do, but it allowed for a big problem to be fixed. The Connection establishment within a [ClientConnectedHandler](https://github.com/ThorbenKuck/NetCom2/wiki/Client-Handling#clients-that-connect). This problem lead to infinite recursion and really needed a fix.
 
-The down-side to this is, that we broke compatibility with Version 1.*. This may be fixed within the next release for Version 1.*, if we keep working on that, but for now, this is the case.
+The down-side to this is, that we broke compatibility with Version 1.\*. This may be fixed within the next release for Version 1.\*, if we keep working on that, but for now, this is the case.
 
 # What about the threading system?
 
