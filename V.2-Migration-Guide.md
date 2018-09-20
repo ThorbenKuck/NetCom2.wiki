@@ -23,7 +23,7 @@ Take this OnReceiveTriple as an example:
 ```java
 package example;
 
-import com.github.thorbenkuck.netcom2.network.shared.Session;
+import com.github.thorbenkuck.netcom2.network.shared.session.Session;
 import com.github.thorbenkuck.netcom2.network.shared.comm.OnReceiveTripple;
 import com.github.thorbenkuck.netcom2.network.shared.clients.Connection;
 
