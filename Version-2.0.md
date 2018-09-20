@@ -18,7 +18,7 @@ Since the Connections had to changed quit a bit, to allow for such a design, thi
 
 # What has changed?
 
-With Version 2.0, the list is long. We extended upon modularity, made naming conventions more clear, enhanced features so on and so forth.
+With Version 2.0, the list is long. We extended upon modularity, made naming conventions more clear, enhanced features so on and so forth. If you have (or want) to migrate from Version 1.0.2, take a look at the [Version 2 Migration Guide](https://github.com/ThorbenKuck/NetCom2/wiki/V.2-Migration-Guide).
 
 Within the core, we changed the base [handshake](https://github.com/ThorbenKuck/NetCom2/wiki/Connections#communication-mechanism) between the ClientStart and the ServerStart. This was a harsh thing for us to do, but it allowed for a big problem to be fixed. The Connection establishment within a [ClientConnectedHandler](https://github.com/ThorbenKuck/NetCom2/wiki/Client-Handling#clients-that-connect). This problem lead to infinite recursion and really needed a fix.
 
