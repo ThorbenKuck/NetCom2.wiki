@@ -30,9 +30,11 @@ The Thread-Management has been redesigned to no longer have a Thread created whe
 
 This class basically encapsulates a ExecutorService. This thread pool holds worker tasks. By calling `NetComThreadPool.submitTask(/* the runnable */);`, our task will be passed to any available worker-tasks. If you just want to have a parallel Runnable run (in its own Thread), you can state `NetComThreadPool.submitCustomProcess(/* your "Thread" */);`.
 
-If there are no free worker-tasks, a new one will be created. There is a maxWorkerProcesses field, which defines how many worker tasks there can be. It also has a allowOverlow field, which defines whether or not, there may be more than the maxWorkerProcesses running at any time. Once a Worker task is done, it checks whether it is needed or not. So let's say, there is a very workload intensive time. By default, the NetComThreadPool will compensate this and start multiple separate worker tasks, to work faster on the current harsh flow.
+If there are no free worker-tasks, a new one will be created. There is a maxWorkerProcesses field, which defines how many worker tasks there can be. It also has a allowOverlow field, which defines whether or not, there may be more than the maxWorkerProcesses running at any time. Once a Worker task is done, it checks whether it is needed or not. 
 
-You can also get a diagnostic state of this NetComThreadPool like this:
+So let's say, there is a very workload intensive time-period. We have to handle 20 Runnables at the exact same time. By default, the NetComThreadPool will now compensate this issue, that there aren't enough Worker-Tasks to handle those tasks fast by starting multiple separate worker tasks, to work faster on the current harsh flow of tasks. Let's say it starts 20 Worker-Tasks and there where 4 Worker-Tasks already running, so there are no 24 Worker-Tasks. After this "storm of tasks", we do not need 24 Worker-Tasks anymore. The Worker-Tasks will check, once they are finished, whether or not they are needed. Since those 24 Worker-Tasks are way to many (to be exact, they are 14 above the default maxWorkerProcesses setting), the first one will terminate itself, then the second one up until there are only 10 Worker-Tasks running.
+
+You can get a diagnostic output of the NetComThreadPool state like this:
 
 ```java
 NetComThreadPool.generateDiagnosticOutput();
@@ -46,7 +48,7 @@ WorkerProcess States (available/total): 5/7
 
 You have no direct influence over when and if a Worker-Task is removed to free up resources. A Worker-Task will check by itself if it can be removed and, if possible remove it self. This is done, once a Worker-Task is finished and a Worker-Task is finished, whenever it finishes a Task.
 
-**NOTE:** This ThreadPool is not starvation free by design!
+**NOTE:** This ThreadPool is not starvation free by design! Your custom processes will always have the same priority as all the Worker-Tasks, but there might be a Worker-Task that will take a long time to get a Task.
 
 # How can i create a custom Connection-System with the new design?
 
