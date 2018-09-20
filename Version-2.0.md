@@ -1,6 +1,6 @@
 # Why was Version 2.0 necessary?
 
-NetCom2 was originally founded on so called "blocking" communication. Blocking communication can understood defined like this: 
+NetCom2 was originally founded on so called "blocking" communication. Blocking communication can understood like this: 
 
 You have a Socket. Reading from a socket is blocking, aka by reading from the Socket, the current Thread blocks until the reading operation is complete. This means, a Thread is needed for each Socket that is connected.
 
