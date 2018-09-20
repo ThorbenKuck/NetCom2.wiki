@@ -212,7 +212,10 @@ All we do is, that we take the currentTimeMillis after launch and then, add the 
 ServiceDiscoverer discoverer = ServiceDiscoverer.open(8888);
 
 discoverer.addHeaderMapping("TIME_RUNNING", (s, discoveryProcessingRequest) -> {
-    String value = discoveryProcessingRequest.header().get("TIME_RUNNING");
+    String value = s;
+    // We can access the header through the discoveryProcessingRequest like this
+    // The String s however is exactly the corresponding header entry.
+    // String value = discoveryProcessingRequest.header().get("TIME_RUNNING");
     long timeRunning = Long.valueOf(value);
     return TimeUnit.MILLISECONDS.toSeconds(timeRunning) >= 5;
 });
