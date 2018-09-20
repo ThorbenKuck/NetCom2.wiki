@@ -1,4 +1,4 @@
-In version 2 of NetCom2 at lot has changed.
+In version 2 of NetCom2 a lot has changed.
 
 The key focus of this Version was, to introduce a more NIO friendly environment. This lead to more modularity within the framework. Also, there are some packages and classes, that have been relocated or out right been deleted.
 
