@@ -72,6 +72,14 @@ If you want to construct a custom Network-Communication, this is what you should
 
 -----
 
+## Writing to the Connection
+
+The Connection has two methods to write to it. Both are named write. One takes bytes, another one takes a String.
+
+If you want to write a custom String to the Connection (aka call `connection.write(/* args */)`), make sure, that whatever you pass in there end on "\r\n". This signals to the ConnectionHandler, that the Object is complete. This is done, to compensate the fact, that the message might be split into multiple small sub-packages and therefor also allow to send objects of any size.
+
+-----
+
 ## Initializing a new connection from the clientside
 
 Initializing a new Connection from the clientside is easy. The ClientStart wrapps the newConnection method to encapsulate the Client. So just do the following:
