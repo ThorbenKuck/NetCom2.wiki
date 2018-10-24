@@ -10,8 +10,12 @@ You can provide it like this:
 
 ```java
 int port = 8888;
-ServiceDiscoverHub hub = ServiceDiscoveryHub(port);
-hub.listen();
+ServiceDiscoverHub hub = ServiceDiscoveryHub.open(port);
+try {
+    hub.listen();
+} catch(SocketException e) {
+    e.printStackTrace();
+}
 ```
 
 This hub will now listen to any UDP-Messages and then tries to match them. Without anything else, you can be found, but no one will know anything about you. To specify this, you have to change the example a bit work:
@@ -19,7 +23,7 @@ This hub will now listen to any UDP-Messages and then tries to match them. Witho
 ```java
 int port = 8888;
 int targetPort = 4444;
-hub = ServiceDiscoveryHub(port, targetPort);
+ServiceDiscoverHub hub = ServiceDiscoveryHub.open(port, targetPort);
 try {
     hub.listen();
 } catch(SocketException e) {
