@@ -1,0 +1,177 @@
+NetCom2 has a module, which allows you to drastically reduce boilerplate code required to start a ClientStart/ServerStart.
+
+## Requirement 
+
+If you want to use the [Auto-Module](https://github.com/ThorbenKuck/NetCom2/tree/master/auto), you have to have at least **NetCom2 V.2.0.1**.
+
+## Explanation
+
+NetCom2 utilizes an object oriented and type-based communication system. The type of the received object triggers a Pipeline. You as a developer have to write one or multiple handlers that are added to the corresponding Pipeline. In the case of creating a ServerStart that handles a TestObject, it looks like this:
+
+```java
+int port = ...
+ServerStart serverStart = ServerStart.at(port);
+serverStart.getCommnuicationRegistration()
+     .register(TestObject.class)
+     .addFirst((session, testObject) -> {
+         // handle the received TestObject
+     });
+```
+
+or, if you write it as a Method-Reference:
+
+```java
+public class Example {
+
+    private int port = ...
+
+    public void run() {
+        ServerStart serverStart = ServerStart.at(port);
+        serverStart.getCommnuicationRegistration()
+             .register(TestObject.class)
+             .addFirst(this::handle);
+    }
+
+    public void handle(Session session, TestObject object) {
+        // handle the received TestObject
+    }
+}
+```
+
+Of course, for the ClientStart this is nearly the same. This might not look like much, but imagine now, that you have 4 methods which handle the receiving of 4 different objects. Then you would have this code only to register those objects:
+
+```java
+int port = ...
+ServerStart serverStart = ServerStart.at(port);
+serverStart.getCommnuicationRegistration()
+     .register(TestObject.class)
+     .addFirst(this::handle);
+serverStart.getCommnuicationRegistration()
+     .register(TestObject2.class)
+     .addFirst(this::handle2);
+serverStart.getCommnuicationRegistration()
+     .register(TestObject3.class)
+     .addFirst(this::handle3);
+serverStart.getCommnuicationRegistration()
+     .register(TestObject4.class)
+     .addFirst(this::handle4);
+
+...
+```
+
+This is a whole lot of repetitive code, but required, because each object has its own Pipeline.
+
+let's again look at the first example:
+
+```java
+ServerStart serverStart = ServerStart.at(port);
+        serverStart.getCommnuicationRegistration()
+             .register(TestObject.class)
+             .addFirst(this::handle);
+
+...
+
+public void handle(Session session, TestObject object) {
+    // handle the received TestObject
+}
+```
+
+We can see, that there are a lot of details shared. The method call to register the object has the same type as the method to handle the receiving of said object. We should bee able to extract this information. In fact, we can, like this:
+
+```java
+ServerStart serverStart = ServerStart.at(port);
+        serverStart.getCommnuicationRegistration()
+             .register(TestObject.class)
+             .to(this);
+
+...
+
+@ReceiveHandler
+public void handle(Session session, TestObject object) {
+    // handle the received TestObject
+}
+```
+
+This analyzes the method and determines that the ReceivePipeline has to invoke the method handle. This has some down-sites as you might recall. It uses reflections, which is a more or less bad thing. So, what if we could combine the annotation based approach and remove the need for reflections?
+
+Exactly this is, what the Auto-Module allows us to do.
+
+_**In conclusion**_: all we really care for is the method that handles the object. This module allows us, to not write the repetitive code, but to let an annotation processor generate it.
+
+## Usage
+
+Let's change the previous example, to utilize the auto-module.
+
+All we really care for is the method that handles the receiving of the Object. For that we annotate the method with the `@Register` annotation and use the class `NetCom2` to create the ServerStart. An annotation processor will generate a wrapper class, that will be collected using the `ServiceLoader` class. Changed, the previous example will look like this:
+
+```java
+public class Example {
+
+    private int port = ...
+
+    public void run() {
+        NetCom2.launchServer()
+            .use(ObjectRepository.hashingRecursive())
+            .at(port)
+            .onCurrentThread();
+    }
+
+    @Register
+    public void handle(Session session, TestObject object) {
+        // handle the received TestObject
+    }
+}
+```
+
+This looks like the same amount of code, but to further extend this example, all we have to do, is to add a new method with a new annotation. Let's write the methods to receive 4 different objects now.
+
+```java
+public class Example {
+
+    private int port = ...
+
+    public void run() {
+        NetCom2.launchServer()
+            .use(ObjectRepository.hashingRecursive())
+            .at(port)
+            .onCurrentThread();
+    }
+
+    @Register
+    public void handle(Session session, TestObject object) {
+        // handle the received TestObject
+    }
+
+    @Register
+    public void handle(Session session, TestObject2 object) {
+        // handle the received TestObject2
+    }
+
+    @Register
+    public void handle(Session session, TestObject3 object) {
+        // handle the received TestObject3
+    }
+
+    @Register
+    public void handle(Session session, TestObject4 object) {
+        // handle the received TestObject4
+    }
+}
+```
+
+We do not have to specifically define that those methods have to be put into their corresponding Pipelines. This will be done for us. All we have to do, to add a new Object to be handled, is to add a new Method and annotate it with the @Register annotation.
+
+This has some advantages. It is nearly as fast as writing a custom `OnReceive` instance. The generated code has to fetch an instance of the type we want this method to be invoked on. But, if this is existing, the added overhead is only one `Map#get` call. Since the code is generated, we do not need reflections to invoke the method, we invoke it directly. Also, we have to write a lot less code.
+
+## Supported Annotations
+
+The following annotations are supported for code generation.
+
+#### `@Register`
+
+This annotation allows you to annotate methods, that handle the receiving of objects.
+
+##### Arguments
+
+String: name. Defines the class-name, the generate class should have.    
+boolean: autoLoad: Whether or not the generated class should be collected automatically on creation using the `NetCom2`-class
