@@ -171,7 +171,99 @@ The following annotations are supported for code generation.
 
 This annotation allows you to annotate methods, that handle the receiving of objects.
 
+The annotated method can be structured as any OnReceive. It's signature can look like this:
+
+**void foo(TestObject object)**    
+**void foo(Session session, TestObject object)**    
+**void foo(Connection context, Session session, TestObject object)**    
+
 ##### Arguments
 
 String: name. Defines the class-name, the generate class should have.    
 boolean: autoLoad: Whether or not the generated class should be collected automatically on creation using the `NetCom2`-class
+
+##### Example with default parameter-values
+
+```java
+@Register(name="", autoLoad=true)
+public void handle(TestObject object) {
+    // Received a TestObject
+}
+```
+
+#### `@Connect`
+
+This annotation allows you to annotate methods, that handle a freshly connected client.
+
+The annotated method has to have exactly one argument of the type `Client`.
+
+Only viable for the `ServerStart`!
+
+##### Arguments
+
+_String: name_. Defines the class-name, the generate class should have.    
+_boolean: autoLoad_: Whether or not the generated class should be collected automatically on creation using the `NetCom2`-class
+
+##### Example with default parameter-values
+
+```java
+@Connect(name="", autoLoad=true)
+public void handle(Client client) {
+    // A new client connected
+}
+```
+
+#### `@Disconnect`
+
+This annotation allows you to annotate methods, that handle a disconnected client.
+
+The annotated method has to have exactly one argument of the type `Client`.
+
+##### Arguments
+
+_String: name_. Defines the class-name, the generate class should have.    
+_boolean: autoLoad_: Whether or not the generated class should be collected automatically on creation using the `NetCom2`-class    
+_boolean: forServer_: Whether or not the generated class should be collected if a ServerStart is created    
+_boolean: forClient: Whether or not the generated class should be collected if a ClientStart is created
+
+##### Example with default parameter-values
+
+```java
+@Disconnect(name="", autoLoad=true, forServer=true, forClient=true)
+public void handle(Client client) {
+    // A client disconnected
+}
+```
+
+#### `@Configure`
+
+This annotation allows you to annotate methods, which handle certain object before the ServerStart/ClientStart are launched.
+
+The annotated method has to have exactly one argument, of one of those Types:
+
+- **ServerStart** Configure a ServerStart before it is launched.
+- **ClientStart** Configure a ClientStart before it is launched.
+- **CommunicationRegistration** Configure a CommunicationRegistration before its corresponding ServerStart/ClientStart is launched.
+
+The annotation processor decides if the generated class should handle ClientStart/ServerStart or both depending on the type of the argument and the configuration within the annotation.
+
+##### Arguments
+
+_String: name_. Defines the class-name, the generate class should have.    
+_boolean: autoLoad_: Whether or not the generated class should be collected automatically on creation using the `NetCom2`-class    
+_boolean: forServer_: Whether or not the generated class should handle a ServerStart    
+_boolean: forClient: Whether or not the generated class should handle a ClientStart
+
+##### Example with default parameter-values
+
+```java
+@Configure(name="", autoLoad=true, forServer=true, forClient=true)
+public void handle(ServerStart serverStart) {
+    // Configure the ServerStart
+}
+
+@Configure(name="", autoLoad=true, forServer=true, forClient=true)
+public void handle(ClientStart clientStart) {
+    // Configure the ClientStart
+}
+```
