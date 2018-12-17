@@ -163,6 +163,94 @@ We do not have to specifically define that those methods have to be put into the
 
 This has some advantages. It is nearly as fast as writing a custom `OnReceive` instance. The generated code has to fetch an instance of the type we want this method to be invoked on. But, if this is existing, the added overhead is only one `Map#get` call. Since the code is generated, we do not need reflections to invoke the method, we invoke it directly. Also, we have to write a lot less code.
 
+## Different Factories
+
+The `NetCom2` class provides multiple ways of creating ServerStart and ClientStart. First of, it has four Methods:
+
+```java
+ServerFactory     factory1 = NetCom2.launchServer();
+ClientFactory     factory2 = NetCom2.launchClient();
+LazyServerFactory factory3 = NetCom2.createServer();
+LazyClientFactory factory4 = NetCom2.createClient();
+```
+
+The ServerFactory and ClientFactory allows you to create **and** launch a ServerStart and ClientStart, whilst the LazyServerFactory and LazyClientFactory only create a ServerStart and ClientStart.
+
+The ServerFactory requires one specific thing. Since the ServerStart has to handle the acceptance of the clients, it asks for a way to handle it. You can choose to accept all clients on the current Thread (blocking until the ServerStart terminates) or on a different Thread <pre>(
+    on=custom ExecutorService,
+    onNetComThreadPool=NetCom2-Asynch NetComThreadPool,
+    onThread=a new Thread
+)</pre>
+
+Not: The acceptance of the Clients will be done as long as the ServerStart is running. Imagine the code like this:
+
+```java
+while (serverStart.running()) {
+    try {
+        serverStart.acceptAllNextClients();
+    } catch (ClientConnectionFailedException e) {
+        UnhandledExceptionContainer.catching(e);
+    }
+}
+```
+
+If anything goes wrong inside NetCom2, a NetworkInterfaceFactoryException is thrown. You may catch it if you want to handle errors.
+
+All Factories have to define the ObjectRepository they should use!
+
+## ObjectRepository
+
+The ObjectRepository is an interface, which decouples the object the annotated method should be called on, from the generated code.
+
+Here is an example of how a generated class might look like:
+
+```java
+class GeneratedOnReceiveTriple implements OnReceiveTriple<TestObject> {
+    @Override
+    public final void accept(final ConnectionContext connectionContext, final Session session,
+				final TestObject variable) {
+        // Execute the real method
+    }
+}
+```
+
+Execute the real method requires an instance of the object. For that, we use the ObjectRepository, like this:
+
+```java
+class GeneratedOnReceiveTriple implements OnReceiveTriple<TestObject> {
+    private final ObjectRepository objectRepository;
+
+    GeneratedOnReceiveTriple(ObjectRepository objectRepository) {
+        this.objectRepository = objectRepository;
+    }
+
+    @Override
+    public final void accept(final ConnectionContext connectionContext, final Session session,
+				final TestObject variable) {
+        // Execute the real method
+        Example toExecuteOn = objectRepository.get(Example.class);
+        toExecuteOn.handle(session, variable);
+    }
+}
+```
+
+Example is the class, which holds the handle method, which is annotated with the @Register annotation.
+
+No default ObjectRepository is set. Therefor it is required to provide one. Possible default implementations are:
+
+```java
+// This will try to invoke default
+// constructors and safe created instances.
+ObjectRepository.hashingDefault();
+// This will try to invoke any Constructor
+// as well as Constructors of dependencies.
+// Does support constructor dependencies. 
+// Afterwards, it safes created instances.
+ObjectRepository.hashingRecursive();
+```
+
+You can create any ObjectRepository or add custom instances using the add Method. For example: You might create a ObjectRepository that requests the instance from the [Guice](https://github.com/google/guice/)-Injector.
+
 ## Supported Annotations
 
 The following annotations are supported for code generation.
