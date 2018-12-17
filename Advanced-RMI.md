@@ -14,6 +14,16 @@ public interface TestInterface {
 }
 ```
 
+Before we can do anything, we must add the rmi-module to our project. In this example, we use maven and add the following to the dependencies tag:
+
+ ```
+<dependency>
+   <groupId>com.github.thorbenkuck</groupId>
+   <artifactId>NetCom2-RMI</artifactId>
+   <version>1.0</version>
+</dependency>
+ ```
+
 Now, we want to define what the happens at the execution of `TestInterface#getHelloWorld` without specifically telling the Client what it does. For that, we request an RemoteObject at the Client-side like this:
 
 ```java
