@@ -18,6 +18,7 @@
     - [PreInstalled Logging](https://github.com/ThorbenKuck/NetCom2/wiki/Preinstalled-Logging)
 - [ClientHandling](https://github.com/ThorbenKuck/NetCom2/wiki/Client-Handling)
 - [Session](https://github.com/ThorbenKuck/NetCom2/wiki/Session)
+- [Auto](https://github.com/ThorbenKuck/NetCom2/wiki/Auto)
 
 ----
 
